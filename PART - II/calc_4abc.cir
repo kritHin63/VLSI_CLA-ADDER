@@ -1,0 +1,29 @@
+4a 4b 4c calculator (no simulation, only arithmetic)
+* type the six numbers printed by the six testbenches (TPD_PS in ps, PAVG_UW in uW)
+.control
+  let tpd_base = 1289.83
+  let tpd_s0   = 1346.21
+  let tpd_s1   = 648.57
+  let p_base   = 5695.90
+  let p_s0     = 5895.80
+  let p_s1     = 5251.01
+
+  let dtpd = tpd_s0 - tpd_base
+  let dpen = dtpd/tpd_base*100
+  let ppen = (p_s0 - p_base)/p_base*100
+  let p1rel = (p_s1 - p_base)/p_base*100
+  let edp_b = p_base*1e-6*(tpd_base*1e-12)^2
+  let edp_0 = p_s0*1e-6*(tpd_s0*1e-12)^2
+  let edp_1 = p_s1*1e-6*(tpd_s1*1e-12)^2
+  let edpinc = (edp_0 - edp_b)/edp_b*100
+
+  echo "4(a) delay penalty (Cin,0 -> S7, SIMD_MODE = 0)"
+  echo "     delta t_pd  = $&dtpd ps"
+  echo "     penalty     = $&dpen %"
+  echo "4(b) power penalty (mode 0 against baseline)"
+  echo "     penalty     = $&ppen %      mode 1 against baseline = $&p1rel %"
+  echo "4(c) EDP = P_avg * t_pd^2  (J.s)"
+  echo "     baseline = $&edp_b    SIMD mode 0 = $&edp_0    increase = $&edpinc %"
+  echo "     SIMD mode 1 (Cin,0 -> S3) = $&edp_1"
+.endc
+.end

@@ -1,0 +1,1355 @@
+* 8-bit SIMD adder, extracted layout; Cin,0 brought out as node "cin" (6 devices re-connected)
+.option scale=0.09u
+
+
+
+M1000 bn1 Xdb1/x2 vdd vdd CMOSP w=18 l=2
++ ad=150 pd=80 as=19128 ps=9242
+M1001 Xdb1/x1 b1 Gnd Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=15548 ps=7940
+M1002 Xdb1/i Xdb1/x1 Xdb1/x2 Gnd CMOSN w=6 l=2
++ ad=24 pd=20 as=30 ps=22
+M1003 Gnd clk Xdb1/i Gnd CMOSN w=6 l=2
++ ad=0 pd=0 as=0 ps=0
+M1004 Xdb1/j Xdb1/x2 Gnd Gnd CMOSN w=12 l=2
++ ad=48 pd=32 as=0 ps=0
+M1005 bn1 clk Xdb1/j Gnd CMOSN w=12 l=2
++ ad=100 pd=60 as=0 ps=0
+M1006 Xdb1/x1 clk Xdb1/k vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=48 ps=32
+M1007 Xdb1/k b1 vdd vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=0 ps=0
+M1008 Xdb1/x2 clk vdd vdd CMOSP w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1009 bn2 Xdb2/x2 vdd vdd CMOSP w=18 l=2
++ ad=150 pd=80 as=0 ps=0
+M1010 Xdb2/x1 b2 Gnd Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1011 Xdb2/i Xdb2/x1 Xdb2/x2 Gnd CMOSN w=6 l=2
++ ad=24 pd=20 as=30 ps=22
+M1012 Gnd clk Xdb2/i Gnd CMOSN w=6 l=2
++ ad=0 pd=0 as=0 ps=0
+M1013 Xdb2/j Xdb2/x2 Gnd Gnd CMOSN w=12 l=2
++ ad=48 pd=32 as=0 ps=0
+M1014 bn2 clk Xdb2/j Gnd CMOSN w=12 l=2
++ ad=100 pd=60 as=0 ps=0
+M1015 Xdb2/x1 clk Xdb2/k vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=48 ps=32
+M1016 Xdb2/k b2 vdd vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=0 ps=0
+M1017 Xdb2/x2 clk vdd vdd CMOSP w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1018 an1 Xda1/x2 vdd vdd CMOSP w=18 l=2
++ ad=150 pd=80 as=0 ps=0
+M1019 Xda1/x1 a1 Gnd Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1020 Xda1/i Xda1/x1 Xda1/x2 Gnd CMOSN w=6 l=2
++ ad=24 pd=20 as=30 ps=22
+M1021 Gnd clk Xda1/i Gnd CMOSN w=6 l=2
++ ad=0 pd=0 as=0 ps=0
+M1022 Xda1/j Xda1/x2 Gnd Gnd CMOSN w=12 l=2
++ ad=48 pd=32 as=0 ps=0
+M1023 an1 clk Xda1/j Gnd CMOSN w=12 l=2
++ ad=100 pd=60 as=0 ps=0
+M1024 Xda1/x1 clk Xda1/k vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=48 ps=32
+M1025 Xda1/k a1 vdd vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=0 ps=0
+M1026 Xda1/x2 clk vdd vdd CMOSP w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1027 bn3 Xdb3/x2 vdd vdd CMOSP w=18 l=2
++ ad=150 pd=80 as=0 ps=0
+M1028 Xdb3/x1 b3 Gnd Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1029 Xdb3/i Xdb3/x1 Xdb3/x2 Gnd CMOSN w=6 l=2
++ ad=24 pd=20 as=30 ps=22
+M1030 Gnd clk Xdb3/i Gnd CMOSN w=6 l=2
++ ad=0 pd=0 as=0 ps=0
+M1031 Xdb3/j Xdb3/x2 Gnd Gnd CMOSN w=12 l=2
++ ad=48 pd=32 as=0 ps=0
+M1032 bn3 clk Xdb3/j Gnd CMOSN w=12 l=2
++ ad=100 pd=60 as=0 ps=0
+M1033 Xdb3/x1 clk Xdb3/k vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=48 ps=32
+M1034 Xdb3/k b3 vdd vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=0 ps=0
+M1035 Xdb3/x2 clk vdd vdd CMOSP w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1036 Xdc4/x1 c4 Gnd Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1037 Xdc4/j Xdc4/x2 Gnd Gnd CMOSN w=8 l=2
++ ad=32 pd=24 as=0 ps=0
+M1038 Xdc4/x3 clk Xdc4/j Gnd CMOSN w=8 l=2
++ ad=40 pd=26 as=0 ps=0
+M1039 Xdc4/x3 Xdc4/x2 vdd vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=0 ps=0
+M1040 Xdc4/i Xdc4/x1 Xdc4/x2 Gnd CMOSN w=6 l=2
++ ad=24 pd=20 as=30 ps=22
+M1041 cout4 Xdc4/x3 vdd vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=0 ps=0
+M1042 Gnd clk Xdc4/i Gnd CMOSN w=6 l=2
++ ad=0 pd=0 as=0 ps=0
+M1043 cout4 Xdc4/x3 Gnd Gnd CMOSN w=6 l=2
++ ad=30 pd=22 as=0 ps=0
+M1044 Xdc4/x1 clk Xdc4/k vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=48 ps=32
+M1045 Xdc4/k c4 vdd vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=0 ps=0
+M1046 Xdc4/x2 clk vdd vdd CMOSP w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1047 an2 Xda2/x2 vdd vdd CMOSP w=18 l=2
++ ad=150 pd=80 as=0 ps=0
+M1048 Xda2/x1 a2 Gnd Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1049 Xda2/i Xda2/x1 Xda2/x2 Gnd CMOSN w=6 l=2
++ ad=24 pd=20 as=30 ps=22
+M1050 Gnd clk Xda2/i Gnd CMOSN w=6 l=2
++ ad=0 pd=0 as=0 ps=0
+M1051 Xda2/j Xda2/x2 Gnd Gnd CMOSN w=12 l=2
++ ad=48 pd=32 as=0 ps=0
+M1052 an2 clk Xda2/j Gnd CMOSN w=12 l=2
++ ad=100 pd=60 as=0 ps=0
+M1053 Xda2/x1 clk Xda2/k vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=48 ps=32
+M1054 Xda2/k a2 vdd vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=0 ps=0
+M1055 Xda2/x2 clk vdd vdd CMOSP w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1056 bn4 Xdb4/x2 vdd vdd CMOSP w=18 l=2
++ ad=150 pd=80 as=0 ps=0
+M1057 Xdb4/x1 b4 Gnd Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1058 Xdb4/i Xdb4/x1 Xdb4/x2 Gnd CMOSN w=6 l=2
++ ad=24 pd=20 as=30 ps=22
+M1059 Gnd clk Xdb4/i Gnd CMOSN w=6 l=2
++ ad=0 pd=0 as=0 ps=0
+M1060 Xdb4/j Xdb4/x2 Gnd Gnd CMOSN w=12 l=2
++ ad=48 pd=32 as=0 ps=0
+M1061 bn4 clk Xdb4/j Gnd CMOSN w=12 l=2
++ ad=100 pd=60 as=0 ps=0
+M1062 Xdb4/x1 clk Xdb4/k vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=48 ps=32
+M1063 Xdb4/k b4 vdd vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=0 ps=0
+M1064 Xdb4/x2 clk vdd vdd CMOSP w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1065 an4 Xda4/x2 vdd vdd CMOSP w=18 l=2
++ ad=150 pd=80 as=0 ps=0
+M1066 Xda4/x1 a4 Gnd Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1067 Xda4/i Xda4/x1 Xda4/x2 Gnd CMOSN w=6 l=2
++ ad=24 pd=20 as=30 ps=22
+M1068 Gnd clk Xda4/i Gnd CMOSN w=6 l=2
++ ad=0 pd=0 as=0 ps=0
+M1069 Xda4/j Xda4/x2 Gnd Gnd CMOSN w=12 l=2
++ ad=48 pd=32 as=0 ps=0
+M1070 an4 clk Xda4/j Gnd CMOSN w=12 l=2
++ ad=100 pd=60 as=0 ps=0
+M1071 Xda4/x1 clk Xda4/k vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=48 ps=32
+M1072 Xda4/k a4 vdd vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=0 ps=0
+M1073 Xda4/x2 clk vdd vdd CMOSP w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1074 an3 Xda3/x2 vdd vdd CMOSP w=18 l=2
++ ad=150 pd=80 as=0 ps=0
+M1075 Xda3/x1 a3 Gnd Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1076 Xda3/i Xda3/x1 Xda3/x2 Gnd CMOSN w=6 l=2
++ ad=24 pd=20 as=30 ps=22
+M1077 Gnd clk Xda3/i Gnd CMOSN w=6 l=2
++ ad=0 pd=0 as=0 ps=0
+M1078 Xda3/j Xda3/x2 Gnd Gnd CMOSN w=12 l=2
++ ad=48 pd=32 as=0 ps=0
+M1079 an3 clk Xda3/j Gnd CMOSN w=12 l=2
++ ad=100 pd=60 as=0 ps=0
+M1080 Xda3/x1 clk Xda3/k vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=48 ps=32
+M1081 Xda3/k a3 vdd vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=0 ps=0
+M1082 Xda3/x2 clk vdd vdd CMOSP w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1083 bn5 Xdb5/x2 vdd vdd CMOSP w=18 l=2
++ ad=150 pd=80 as=0 ps=0
+M1084 Xdb5/x1 b5 Gnd Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1085 Xdb5/i Xdb5/x1 Xdb5/x2 Gnd CMOSN w=6 l=2
++ ad=24 pd=20 as=30 ps=22
+M1086 Gnd clk Xdb5/i Gnd CMOSN w=6 l=2
++ ad=0 pd=0 as=0 ps=0
+M1087 Xdb5/j Xdb5/x2 Gnd Gnd CMOSN w=12 l=2
++ ad=48 pd=32 as=0 ps=0
+M1088 bn5 clk Xdb5/j Gnd CMOSN w=12 l=2
++ ad=100 pd=60 as=0 ps=0
+M1089 Xdb5/x1 clk Xdb5/k vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=48 ps=32
+M1090 Xdb5/k b5 vdd vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=0 ps=0
+M1091 Xdb5/x2 clk vdd vdd CMOSP w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1092 bn6 Xdb6/x2 vdd vdd CMOSP w=18 l=2
++ ad=150 pd=80 as=0 ps=0
+M1093 Xdb6/x1 b6 Gnd Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1094 Xdb6/i Xdb6/x1 Xdb6/x2 Gnd CMOSN w=6 l=2
++ ad=24 pd=20 as=30 ps=22
+M1095 Gnd clk Xdb6/i Gnd CMOSN w=6 l=2
++ ad=0 pd=0 as=0 ps=0
+M1096 Xdb6/j Xdb6/x2 Gnd Gnd CMOSN w=12 l=2
++ ad=48 pd=32 as=0 ps=0
+M1097 bn6 clk Xdb6/j Gnd CMOSN w=12 l=2
++ ad=100 pd=60 as=0 ps=0
+M1098 Xdb6/x1 clk Xdb6/k vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=48 ps=32
+M1099 Xdb6/k b6 vdd vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=0 ps=0
+M1100 Xdb6/x2 clk vdd vdd CMOSP w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1101 an5 Xda5/x2 vdd vdd CMOSP w=18 l=2
++ ad=150 pd=80 as=0 ps=0
+M1102 Xda5/x1 a5 Gnd Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1103 Xda5/i Xda5/x1 Xda5/x2 Gnd CMOSN w=6 l=2
++ ad=24 pd=20 as=30 ps=22
+M1104 Gnd clk Xda5/i Gnd CMOSN w=6 l=2
++ ad=0 pd=0 as=0 ps=0
+M1105 Xda5/j Xda5/x2 Gnd Gnd CMOSN w=12 l=2
++ ad=48 pd=32 as=0 ps=0
+M1106 an5 clk Xda5/j Gnd CMOSN w=12 l=2
++ ad=100 pd=60 as=0 ps=0
+M1107 Xda5/x1 clk Xda5/k vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=48 ps=32
+M1108 Xda5/k a5 vdd vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=0 ps=0
+M1109 Xda5/x2 clk vdd vdd CMOSP w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1110 bn7 Xdb7/x2 vdd vdd CMOSP w=18 l=2
++ ad=150 pd=80 as=0 ps=0
+M1111 Xdb7/x1 b7 Gnd Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1112 Xdb7/i Xdb7/x1 Xdb7/x2 Gnd CMOSN w=6 l=2
++ ad=24 pd=20 as=30 ps=22
+M1113 Gnd clk Xdb7/i Gnd CMOSN w=6 l=2
++ ad=0 pd=0 as=0 ps=0
+M1114 Xdb7/j Xdb7/x2 Gnd Gnd CMOSN w=12 l=2
++ ad=48 pd=32 as=0 ps=0
+M1115 bn7 clk Xdb7/j Gnd CMOSN w=12 l=2
++ ad=100 pd=60 as=0 ps=0
+M1116 Xdb7/x1 clk Xdb7/k vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=48 ps=32
+M1117 Xdb7/k b7 vdd vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=0 ps=0
+M1118 Xdb7/x2 clk vdd vdd CMOSP w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1119 an6 Xda6/x2 vdd vdd CMOSP w=18 l=2
++ ad=150 pd=80 as=0 ps=0
+M1120 Xda6/x1 a6 Gnd Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1121 Xda6/i Xda6/x1 Xda6/x2 Gnd CMOSN w=6 l=2
++ ad=24 pd=20 as=30 ps=22
+M1122 Gnd clk Xda6/i Gnd CMOSN w=6 l=2
++ ad=0 pd=0 as=0 ps=0
+M1123 Xda6/j Xda6/x2 Gnd Gnd CMOSN w=12 l=2
++ ad=48 pd=32 as=0 ps=0
+M1124 an6 clk Xda6/j Gnd CMOSN w=12 l=2
++ ad=100 pd=60 as=0 ps=0
+M1125 Xda6/x1 clk Xda6/k vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=48 ps=32
+M1126 Xda6/k a6 vdd vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=0 ps=0
+M1127 Xda6/x2 clk vdd vdd CMOSP w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1128 Xdc8/x1 c8 Gnd Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1129 Xdc8/j Xdc8/x2 Gnd Gnd CMOSN w=8 l=2
++ ad=32 pd=24 as=0 ps=0
+M1130 Xdc8/x3 clk Xdc8/j Gnd CMOSN w=8 l=2
++ ad=40 pd=26 as=0 ps=0
+M1131 Xdc8/x3 Xdc8/x2 vdd vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=0 ps=0
+M1132 Xdc8/i Xdc8/x1 Xdc8/x2 Gnd CMOSN w=6 l=2
++ ad=24 pd=20 as=30 ps=22
+M1133 cout8 Xdc8/x3 vdd vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=0 ps=0
+M1134 Gnd clk Xdc8/i Gnd CMOSN w=6 l=2
++ ad=0 pd=0 as=0 ps=0
+M1135 cout8 Xdc8/x3 Gnd Gnd CMOSN w=6 l=2
++ ad=30 pd=22 as=0 ps=0
+M1136 Xdc8/x1 clk Xdc8/k vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=48 ps=32
+M1137 Xdc8/k c8 vdd vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=0 ps=0
+M1138 Xdc8/x2 clk vdd vdd CMOSP w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1139 bn8 Xdb8/x2 vdd vdd CMOSP w=18 l=2
++ ad=150 pd=80 as=0 ps=0
+M1140 Xdb8/x1 b8 Gnd Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1141 Xdb8/i Xdb8/x1 Xdb8/x2 Gnd CMOSN w=6 l=2
++ ad=24 pd=20 as=30 ps=22
+M1142 Gnd clk Xdb8/i Gnd CMOSN w=6 l=2
++ ad=0 pd=0 as=0 ps=0
+M1143 Xdb8/j Xdb8/x2 Gnd Gnd CMOSN w=12 l=2
++ ad=48 pd=32 as=0 ps=0
+M1144 bn8 clk Xdb8/j Gnd CMOSN w=12 l=2
++ ad=100 pd=60 as=0 ps=0
+M1145 Xdb8/x1 clk Xdb8/k vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=48 ps=32
+M1146 Xdb8/k b8 vdd vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=0 ps=0
+M1147 Xdb8/x2 clk vdd vdd CMOSP w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1148 an7 Xda7/x2 vdd vdd CMOSP w=18 l=2
++ ad=150 pd=80 as=0 ps=0
+M1149 Xda7/x1 a7 Gnd Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1150 Xda7/i Xda7/x1 Xda7/x2 Gnd CMOSN w=6 l=2
++ ad=24 pd=20 as=30 ps=22
+M1151 Gnd clk Xda7/i Gnd CMOSN w=6 l=2
++ ad=0 pd=0 as=0 ps=0
+M1152 Xda7/j Xda7/x2 Gnd Gnd CMOSN w=12 l=2
++ ad=48 pd=32 as=0 ps=0
+M1153 an7 clk Xda7/j Gnd CMOSN w=12 l=2
++ ad=100 pd=60 as=0 ps=0
+M1154 Xda7/x1 clk Xda7/k vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=48 ps=32
+M1155 Xda7/k a7 vdd vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=0 ps=0
+M1156 Xda7/x2 clk vdd vdd CMOSP w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1157 an8 Xda8/x2 vdd vdd CMOSP w=18 l=2
++ ad=150 pd=80 as=0 ps=0
+M1158 Xda8/x1 a8 Gnd Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1159 Xda8/i Xda8/x1 Xda8/x2 Gnd CMOSN w=6 l=2
++ ad=24 pd=20 as=30 ps=22
+M1160 Gnd clk Xda8/i Gnd CMOSN w=6 l=2
++ ad=0 pd=0 as=0 ps=0
+M1161 Xda8/j Xda8/x2 Gnd Gnd CMOSN w=12 l=2
++ ad=48 pd=32 as=0 ps=0
+M1162 an8 clk Xda8/j Gnd CMOSN w=12 l=2
++ ad=100 pd=60 as=0 ps=0
+M1163 Xda8/x1 clk Xda8/k vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=48 ps=32
+M1164 Xda8/k a8 vdd vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=0 ps=0
+M1165 Xda8/x2 clk vdd vdd CMOSP w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1166 np1 Xpg1/inp1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1167 Xpg1/x1 an1 vdd vdd CMOSP w=36 l=2
++ ad=180 pd=82 as=0 ps=0
+M1168 Gnd Xpg1/ny1 Xpg1/ig1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=144 ps=60
+M1169 np1 Xpg1/inp1 Gnd Gnd CMOSN w=32 l=2
++ ad=260 pd=124 as=0 ps=0
+M1170 bn1 Gnd Xpg1/ny1 vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=60 ps=34
+M1171 Xpg1/x1 Xpg1/ny1 Xpg1/id1 Gnd CMOSN w=24 l=2
++ ad=330 pd=162 as=144 ps=60
+M1172 an1 Gnd Xpg1/nx1 vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=60 ps=34
+M1173 Xpg1/ny1 vdd bn1 Gnd CMOSN w=8 l=2
++ ad=280 pd=142 as=0 ps=0
+M1174 Xpg1/y1 bn1 Gnd Gnd CMOSN w=18 l=2
++ ad=330 pd=162 as=0 ps=0
+M1175 Xpg1/nx1 vdd an1 Gnd CMOSN w=8 l=2
++ ad=40 pd=26 as=0 ps=0
+M1176 Xpg1/ip1 Xpg1/x1 Xpg1/y1 Gnd CMOSN w=24 l=2
++ ad=144 pd=60 as=0 ps=0
+M1177 Xpg1/y1 bn1 vdd vdd CMOSP w=36 l=2
++ ad=180 pd=82 as=0 ps=0
+M1178 ng1 Xpg1/ig1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1179 d1 Xpg1/id1 Gnd Gnd CMOSN w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1180 p1 Xpg1/ip1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1181 Xpg1/x1 an1 Gnd Gnd CMOSN w=18 l=2
++ ad=0 pd=0 as=0 ps=0
+M1182 Xpg1/ny1 Xpg1/nx1 Xpg1/ip1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1183 p1 Xpg1/ip1 Gnd Gnd CMOSN w=32 l=2
++ ad=260 pd=124 as=0 ps=0
+M1184 Xpg1/inp1 Xpg1/x1 Xpg1/ny1 Gnd CMOSN w=24 l=2
++ ad=144 pd=60 as=0 ps=0
+M1185 ng1 Xpg1/ig1 Gnd Gnd CMOSN w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1186 Xpg1/ig1 Xpg1/y1 Xpg1/x1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1187 Xpg1/id1 Xpg1/y1 vdd Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=10304 ps=5704
+M1188 d1 Xpg1/id1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1189 Xpg1/y1 Xpg1/nx1 Xpg1/inp1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1190 np2 Xpg2/inp1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1191 Xpg2/x1 an2 vdd vdd CMOSP w=36 l=2
++ ad=180 pd=82 as=0 ps=0
+M1192 Gnd Xpg2/ny1 Xpg2/ig1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=144 ps=60
+M1193 np2 Xpg2/inp1 Gnd Gnd CMOSN w=32 l=2
++ ad=260 pd=124 as=0 ps=0
+M1194 bn2 Gnd Xpg2/ny1 vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=60 ps=34
+M1195 Xpg2/x1 Xpg2/ny1 Xpg2/id1 Gnd CMOSN w=24 l=2
++ ad=330 pd=162 as=144 ps=60
+M1196 an2 Gnd Xpg2/nx1 vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=60 ps=34
+M1197 Xpg2/ny1 vdd bn2 Gnd CMOSN w=8 l=2
++ ad=280 pd=142 as=0 ps=0
+M1198 Xpg2/y1 bn2 Gnd Gnd CMOSN w=18 l=2
++ ad=330 pd=162 as=0 ps=0
+M1199 Xpg2/nx1 vdd an2 Gnd CMOSN w=8 l=2
++ ad=40 pd=26 as=0 ps=0
+M1200 Xpg2/ip1 Xpg2/x1 Xpg2/y1 Gnd CMOSN w=24 l=2
++ ad=144 pd=60 as=0 ps=0
+M1201 Xpg2/y1 bn2 vdd vdd CMOSP w=36 l=2
++ ad=180 pd=82 as=0 ps=0
+M1202 ng2 Xpg2/ig1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1203 d2 Xpg2/id1 Gnd Gnd CMOSN w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1204 p2 Xpg2/ip1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1205 Xpg2/x1 an2 Gnd Gnd CMOSN w=18 l=2
++ ad=0 pd=0 as=0 ps=0
+M1206 Xpg2/ny1 Xpg2/nx1 Xpg2/ip1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1207 p2 Xpg2/ip1 Gnd Gnd CMOSN w=32 l=2
++ ad=260 pd=124 as=0 ps=0
+M1208 Xpg2/inp1 Xpg2/x1 Xpg2/ny1 Gnd CMOSN w=24 l=2
++ ad=144 pd=60 as=0 ps=0
+M1209 ng2 Xpg2/ig1 Gnd Gnd CMOSN w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1210 Xpg2/ig1 Xpg2/y1 Xpg2/x1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1211 Xpg2/id1 Xpg2/y1 vdd Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1212 d2 Xpg2/id1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1213 Xpg2/y1 Xpg2/nx1 Xpg2/inp1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1214 c2 ib2 vdd vdd CMOSP w=64 l=2
++ ad=320 pd=138 as=0 ps=0
+M1215 Xcla0/ic4 np4 Xcla0/ic3 vdd CMOSP w=70 l=2
++ ad=420 pd=152 as=770 ps=302
+M1216 ib1 Xcla0/ic1 Gnd Gnd CMOSN w=20 l=2
++ ad=100 pd=50 as=0 ps=0
+M1217 vdd ng3 Xcla0/ic3 vdd CMOSP w=70 l=2
++ ad=0 pd=0 as=0 ps=0
+M1218 Xcla0/ib4 Xcla0/ic4 Gnd Gnd CMOSN w=20 l=2
++ ad=100 pd=50 as=0 ps=0
+M1219 c2 ib2 Gnd Gnd CMOSN w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1220 Xcla0/ic2 p2 Xcla0/ic1 Gnd CMOSN w=36 l=2
++ ad=396 pd=166 as=396 ps=166
+M1221 ib2 Xcla0/ic2 vdd vdd CMOSP w=30 l=2
++ ad=150 pd=70 as=0 ps=0
+M1222 c3 ib3 vdd vdd CMOSP w=64 l=2
++ ad=320 pd=138 as=0 ps=0
+M1223 Xcla0/ic4 p4 Xcla0/ic3 Gnd CMOSN w=36 l=2
++ ad=216 pd=84 as=396 ps=166
+M1224 Xcla0/ic1 np1 cin vdd CMOSP w=70 l=2
++ ad=770 pd=302 as=2534 ps=1784
+M1225 Xcla0/ic2 np2 Xcla0/ic1 vdd CMOSP w=70 l=2
++ ad=770 pd=302 as=0 ps=0
+M1226 vdd ng1 Xcla0/ic1 vdd CMOSP w=70 l=2
++ ad=0 pd=0 as=0 ps=0
+M1227 Gnd d2 Xcla0/ic2 Gnd CMOSN w=36 l=2
++ ad=0 pd=0 as=0 ps=0
+M1228 c3 ib3 Gnd Gnd CMOSN w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1229 ib3 Xcla0/ic3 vdd vdd CMOSP w=30 l=2
++ ad=150 pd=70 as=0 ps=0
+M1230 vdd ng4 Xcla0/ic4 vdd CMOSP w=70 l=2
++ ad=0 pd=0 as=0 ps=0
+M1231 Gnd d1 Xcla0/ic1 Gnd CMOSN w=36 l=2
++ ad=0 pd=0 as=0 ps=0
+M1232 ib2 Xcla0/ic2 Gnd Gnd CMOSN w=20 l=2
++ ad=100 pd=50 as=0 ps=0
+M1233 Gnd d4 Xcla0/ic4 Gnd CMOSN w=36 l=2
++ ad=0 pd=0 as=0 ps=0
+M1234 Gnd d3 Xcla0/ic3 Gnd CMOSN w=36 l=2
++ ad=0 pd=0 as=0 ps=0
+M1235 c1 ib1 vdd vdd CMOSP w=64 l=2
++ ad=320 pd=138 as=0 ps=0
+M1236 c4 Xcla0/ib4 vdd vdd CMOSP w=64 l=2
++ ad=320 pd=138 as=0 ps=0
+M1237 Xcla0/ic3 np3 Xcla0/ic2 vdd CMOSP w=70 l=2
++ ad=0 pd=0 as=0 ps=0
+M1238 Xcla0/ic1 p1 cin Gnd CMOSN w=36 l=2
++ ad=0 pd=0 as=0 ps=0
+M1239 ib3 Xcla0/ic3 Gnd Gnd CMOSN w=20 l=2
++ ad=100 pd=50 as=0 ps=0
+M1240 vdd ng2 Xcla0/ic2 vdd CMOSP w=70 l=2
++ ad=0 pd=0 as=0 ps=0
+M1241 c4 Xcla0/ib4 Gnd Gnd CMOSN w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1242 ib1 Xcla0/ic1 vdd vdd CMOSP w=30 l=2
++ ad=150 pd=70 as=0 ps=0
+M1243 c1 ib1 Gnd Gnd CMOSN w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1244 Xcla0/ib4 Xcla0/ic4 vdd vdd CMOSP w=30 l=2
++ ad=150 pd=70 as=0 ps=0
+M1245 Xcla0/ic3 p3 Xcla0/ic2 Gnd CMOSN w=36 l=2
++ ad=0 pd=0 as=0 ps=0
+M1246 np3 Xpg3/inp1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1247 Xpg3/x1 an3 vdd vdd CMOSP w=36 l=2
++ ad=180 pd=82 as=0 ps=0
+M1248 Gnd Xpg3/ny1 Xpg3/ig1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=144 ps=60
+M1249 np3 Xpg3/inp1 Gnd Gnd CMOSN w=32 l=2
++ ad=260 pd=124 as=0 ps=0
+M1250 bn3 Gnd Xpg3/ny1 vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=60 ps=34
+M1251 Xpg3/x1 Xpg3/ny1 Xpg3/id1 Gnd CMOSN w=24 l=2
++ ad=330 pd=162 as=144 ps=60
+M1252 an3 Gnd Xpg3/nx1 vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=60 ps=34
+M1253 Xpg3/ny1 vdd bn3 Gnd CMOSN w=8 l=2
++ ad=280 pd=142 as=0 ps=0
+M1254 Xpg3/y1 bn3 Gnd Gnd CMOSN w=18 l=2
++ ad=330 pd=162 as=0 ps=0
+M1255 Xpg3/nx1 vdd an3 Gnd CMOSN w=8 l=2
++ ad=40 pd=26 as=0 ps=0
+M1256 Xpg3/ip1 Xpg3/x1 Xpg3/y1 Gnd CMOSN w=24 l=2
++ ad=144 pd=60 as=0 ps=0
+M1257 Xpg3/y1 bn3 vdd vdd CMOSP w=36 l=2
++ ad=180 pd=82 as=0 ps=0
+M1258 ng3 Xpg3/ig1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1259 d3 Xpg3/id1 Gnd Gnd CMOSN w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1260 p3 Xpg3/ip1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1261 Xpg3/x1 an3 Gnd Gnd CMOSN w=18 l=2
++ ad=0 pd=0 as=0 ps=0
+M1262 Xpg3/ny1 Xpg3/nx1 Xpg3/ip1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1263 p3 Xpg3/ip1 Gnd Gnd CMOSN w=32 l=2
++ ad=260 pd=124 as=0 ps=0
+M1264 Xpg3/inp1 Xpg3/x1 Xpg3/ny1 Gnd CMOSN w=24 l=2
++ ad=144 pd=60 as=0 ps=0
+M1265 ng3 Xpg3/ig1 Gnd Gnd CMOSN w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1266 Xpg3/ig1 Xpg3/y1 Xpg3/x1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1267 Xpg3/id1 Xpg3/y1 vdd Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1268 d3 Xpg3/id1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1269 Xpg3/y1 Xpg3/nx1 Xpg3/inp1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1270 np4 Xpg4/inp1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1271 Xpg4/x1 an4 vdd vdd CMOSP w=36 l=2
++ ad=180 pd=82 as=0 ps=0
+M1272 Gnd Xpg4/ny1 Xpg4/ig1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=144 ps=60
+M1273 np4 Xpg4/inp1 Gnd Gnd CMOSN w=32 l=2
++ ad=260 pd=124 as=0 ps=0
+M1274 bn4 Gnd Xpg4/ny1 vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=60 ps=34
+M1275 Xpg4/x1 Xpg4/ny1 Xpg4/id1 Gnd CMOSN w=24 l=2
++ ad=330 pd=162 as=144 ps=60
+M1276 an4 Gnd Xpg4/nx1 vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=60 ps=34
+M1277 Xpg4/ny1 vdd bn4 Gnd CMOSN w=8 l=2
++ ad=280 pd=142 as=0 ps=0
+M1278 Xpg4/y1 bn4 Gnd Gnd CMOSN w=18 l=2
++ ad=330 pd=162 as=0 ps=0
+M1279 Xpg4/nx1 vdd an4 Gnd CMOSN w=8 l=2
++ ad=40 pd=26 as=0 ps=0
+M1280 Xpg4/ip1 Xpg4/x1 Xpg4/y1 Gnd CMOSN w=24 l=2
++ ad=144 pd=60 as=0 ps=0
+M1281 Xpg4/y1 bn4 vdd vdd CMOSP w=36 l=2
++ ad=180 pd=82 as=0 ps=0
+M1282 ng4 Xpg4/ig1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1283 d4 Xpg4/id1 Gnd Gnd CMOSN w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1284 p4 Xpg4/ip1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1285 Xpg4/x1 an4 Gnd Gnd CMOSN w=18 l=2
++ ad=0 pd=0 as=0 ps=0
+M1286 Xpg4/ny1 Xpg4/nx1 Xpg4/ip1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1287 p4 Xpg4/ip1 Gnd Gnd CMOSN w=32 l=2
++ ad=260 pd=124 as=0 ps=0
+M1288 Xpg4/inp1 Xpg4/x1 Xpg4/ny1 Gnd CMOSN w=24 l=2
++ ad=144 pd=60 as=0 ps=0
+M1289 ng4 Xpg4/ig1 Gnd Gnd CMOSN w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1290 Xpg4/ig1 Xpg4/y1 Xpg4/x1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1291 Xpg4/id1 Xpg4/y1 vdd Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1292 d4 Xpg4/id1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1293 Xpg4/y1 Xpg4/nx1 Xpg4/inp1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1294 c6 ib6 vdd vdd CMOSP w=64 l=2
++ ad=320 pd=138 as=0 ps=0
+M1295 Xcla1/ic4 np8 Xcla1/ic3 vdd CMOSP w=70 l=2
++ ad=420 pd=152 as=770 ps=302
+M1296 ib5 Xcla1/ic1 Gnd Gnd CMOSN w=20 l=2
++ ad=100 pd=50 as=0 ps=0
+M1297 vdd ng7 Xcla1/ic3 vdd CMOSP w=70 l=2
++ ad=0 pd=0 as=0 ps=0
+M1298 Xcla1/ib4 Xcla1/ic4 Gnd Gnd CMOSN w=20 l=2
++ ad=100 pd=50 as=0 ps=0
+M1299 c6 ib6 Gnd Gnd CMOSN w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1300 Xcla1/ic2 p6 Xcla1/ic1 Gnd CMOSN w=36 l=2
++ ad=396 pd=166 as=396 ps=166
+M1301 ib6 Xcla1/ic2 vdd vdd CMOSP w=30 l=2
++ ad=150 pd=70 as=0 ps=0
+M1302 c7 ib7 vdd vdd CMOSP w=64 l=2
++ ad=320 pd=138 as=0 ps=0
+M1303 Xcla1/ic4 p8 Xcla1/ic3 Gnd CMOSN w=36 l=2
++ ad=216 pd=84 as=396 ps=166
+M1304 Xcla1/ic1 np5 cin1 vdd CMOSP w=70 l=2
++ ad=770 pd=302 as=726 ps=312
+M1305 Xcla1/ic2 np6 Xcla1/ic1 vdd CMOSP w=70 l=2
++ ad=770 pd=302 as=0 ps=0
+M1306 vdd ng5 Xcla1/ic1 vdd CMOSP w=70 l=2
++ ad=0 pd=0 as=0 ps=0
+M1307 Gnd d6 Xcla1/ic2 Gnd CMOSN w=36 l=2
++ ad=0 pd=0 as=0 ps=0
+M1308 c7 ib7 Gnd Gnd CMOSN w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1309 ib7 Xcla1/ic3 vdd vdd CMOSP w=30 l=2
++ ad=150 pd=70 as=0 ps=0
+M1310 vdd ng8 Xcla1/ic4 vdd CMOSP w=70 l=2
++ ad=0 pd=0 as=0 ps=0
+M1311 Gnd d5 Xcla1/ic1 Gnd CMOSN w=36 l=2
++ ad=0 pd=0 as=0 ps=0
+M1312 ib6 Xcla1/ic2 Gnd Gnd CMOSN w=20 l=2
++ ad=100 pd=50 as=0 ps=0
+M1313 Gnd d8 Xcla1/ic4 Gnd CMOSN w=36 l=2
++ ad=0 pd=0 as=0 ps=0
+M1314 Gnd d7 Xcla1/ic3 Gnd CMOSN w=36 l=2
++ ad=0 pd=0 as=0 ps=0
+M1315 c5 ib5 vdd vdd CMOSP w=64 l=2
++ ad=320 pd=138 as=0 ps=0
+M1316 c8 Xcla1/ib4 vdd vdd CMOSP w=64 l=2
++ ad=320 pd=138 as=0 ps=0
+M1317 Xcla1/ic3 np7 Xcla1/ic2 vdd CMOSP w=70 l=2
++ ad=0 pd=0 as=0 ps=0
+M1318 Xcla1/ic1 p5 cin1 Gnd CMOSN w=36 l=2
++ ad=0 pd=0 as=296 ps=156
+M1319 ib7 Xcla1/ic3 Gnd Gnd CMOSN w=20 l=2
++ ad=100 pd=50 as=0 ps=0
+M1320 vdd ng6 Xcla1/ic2 vdd CMOSP w=70 l=2
++ ad=0 pd=0 as=0 ps=0
+M1321 c8 Xcla1/ib4 Gnd Gnd CMOSN w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1322 ib5 Xcla1/ic1 vdd vdd CMOSP w=30 l=2
++ ad=150 pd=70 as=0 ps=0
+M1323 c5 ib5 Gnd Gnd CMOSN w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1324 Xcla1/ib4 Xcla1/ic4 vdd vdd CMOSP w=30 l=2
++ ad=150 pd=70 as=0 ps=0
+M1325 Xcla1/ic3 p7 Xcla1/ic2 Gnd CMOSN w=36 l=2
++ ad=0 pd=0 as=0 ps=0
+M1326 np5 Xpg5/inp1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1327 Xpg5/x1 an5 vdd vdd CMOSP w=36 l=2
++ ad=180 pd=82 as=0 ps=0
+M1328 Gnd Xpg5/ny1 Xpg5/ig1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=144 ps=60
+M1329 np5 Xpg5/inp1 Gnd Gnd CMOSN w=32 l=2
++ ad=260 pd=124 as=0 ps=0
+M1330 bn5 Gnd Xpg5/ny1 vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=60 ps=34
+M1331 Xpg5/x1 Xpg5/ny1 Xpg5/id1 Gnd CMOSN w=24 l=2
++ ad=330 pd=162 as=144 ps=60
+M1332 an5 Gnd Xpg5/nx1 vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=60 ps=34
+M1333 Xpg5/ny1 vdd bn5 Gnd CMOSN w=8 l=2
++ ad=280 pd=142 as=0 ps=0
+M1334 Xpg5/y1 bn5 Gnd Gnd CMOSN w=18 l=2
++ ad=330 pd=162 as=0 ps=0
+M1335 Xpg5/nx1 vdd an5 Gnd CMOSN w=8 l=2
++ ad=40 pd=26 as=0 ps=0
+M1336 Xpg5/ip1 Xpg5/x1 Xpg5/y1 Gnd CMOSN w=24 l=2
++ ad=144 pd=60 as=0 ps=0
+M1337 Xpg5/y1 bn5 vdd vdd CMOSP w=36 l=2
++ ad=180 pd=82 as=0 ps=0
+M1338 ng5 Xpg5/ig1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1339 d5 Xpg5/id1 Gnd Gnd CMOSN w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1340 p5 Xpg5/ip1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1341 Xpg5/x1 an5 Gnd Gnd CMOSN w=18 l=2
++ ad=0 pd=0 as=0 ps=0
+M1342 Xpg5/ny1 Xpg5/nx1 Xpg5/ip1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1343 p5 Xpg5/ip1 Gnd Gnd CMOSN w=32 l=2
++ ad=260 pd=124 as=0 ps=0
+M1344 Xpg5/inp1 Xpg5/x1 Xpg5/ny1 Gnd CMOSN w=24 l=2
++ ad=144 pd=60 as=0 ps=0
+M1345 ng5 Xpg5/ig1 Gnd Gnd CMOSN w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1346 Xpg5/ig1 Xpg5/y1 Xpg5/x1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1347 Xpg5/id1 Xpg5/y1 vdd Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1348 d5 Xpg5/id1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1349 Xpg5/y1 Xpg5/nx1 Xpg5/inp1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1350 np6 Xpg6/inp1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1351 Xpg6/x1 an6 vdd vdd CMOSP w=36 l=2
++ ad=180 pd=82 as=0 ps=0
+M1352 Gnd Xpg6/ny1 Xpg6/ig1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=144 ps=60
+M1353 np6 Xpg6/inp1 Gnd Gnd CMOSN w=32 l=2
++ ad=260 pd=124 as=0 ps=0
+M1354 bn6 Gnd Xpg6/ny1 vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=60 ps=34
+M1355 Xpg6/x1 Xpg6/ny1 Xpg6/id1 Gnd CMOSN w=24 l=2
++ ad=330 pd=162 as=144 ps=60
+M1356 an6 Gnd Xpg6/nx1 vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=60 ps=34
+M1357 Xpg6/ny1 vdd bn6 Gnd CMOSN w=8 l=2
++ ad=280 pd=142 as=0 ps=0
+M1358 Xpg6/y1 bn6 Gnd Gnd CMOSN w=18 l=2
++ ad=330 pd=162 as=0 ps=0
+M1359 Xpg6/nx1 vdd an6 Gnd CMOSN w=8 l=2
++ ad=40 pd=26 as=0 ps=0
+M1360 Xpg6/ip1 Xpg6/x1 Xpg6/y1 Gnd CMOSN w=24 l=2
++ ad=144 pd=60 as=0 ps=0
+M1361 Xpg6/y1 bn6 vdd vdd CMOSP w=36 l=2
++ ad=180 pd=82 as=0 ps=0
+M1362 ng6 Xpg6/ig1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1363 d6 Xpg6/id1 Gnd Gnd CMOSN w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1364 p6 Xpg6/ip1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1365 Xpg6/x1 an6 Gnd Gnd CMOSN w=18 l=2
++ ad=0 pd=0 as=0 ps=0
+M1366 Xpg6/ny1 Xpg6/nx1 Xpg6/ip1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1367 p6 Xpg6/ip1 Gnd Gnd CMOSN w=32 l=2
++ ad=260 pd=124 as=0 ps=0
+M1368 Xpg6/inp1 Xpg6/x1 Xpg6/ny1 Gnd CMOSN w=24 l=2
++ ad=144 pd=60 as=0 ps=0
+M1369 ng6 Xpg6/ig1 Gnd Gnd CMOSN w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1370 Xpg6/ig1 Xpg6/y1 Xpg6/x1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1371 Xpg6/id1 Xpg6/y1 vdd Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1372 d6 Xpg6/id1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1373 Xpg6/y1 Xpg6/nx1 Xpg6/inp1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1374 np7 Xpg7/inp1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1375 Xpg7/x1 an7 vdd vdd CMOSP w=36 l=2
++ ad=180 pd=82 as=0 ps=0
+M1376 Gnd Xpg7/ny1 Xpg7/ig1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=144 ps=60
+M1377 np7 Xpg7/inp1 Gnd Gnd CMOSN w=32 l=2
++ ad=260 pd=124 as=0 ps=0
+M1378 bn7 Gnd Xpg7/ny1 vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=60 ps=34
+M1379 Xpg7/x1 Xpg7/ny1 Xpg7/id1 Gnd CMOSN w=24 l=2
++ ad=330 pd=162 as=144 ps=60
+M1380 an7 Gnd Xpg7/nx1 vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=60 ps=34
+M1381 Xpg7/ny1 vdd bn7 Gnd CMOSN w=8 l=2
++ ad=280 pd=142 as=0 ps=0
+M1382 Xpg7/y1 bn7 Gnd Gnd CMOSN w=18 l=2
++ ad=330 pd=162 as=0 ps=0
+M1383 Xpg7/nx1 vdd an7 Gnd CMOSN w=8 l=2
++ ad=40 pd=26 as=0 ps=0
+M1384 Xpg7/ip1 Xpg7/x1 Xpg7/y1 Gnd CMOSN w=24 l=2
++ ad=144 pd=60 as=0 ps=0
+M1385 Xpg7/y1 bn7 vdd vdd CMOSP w=36 l=2
++ ad=180 pd=82 as=0 ps=0
+M1386 ng7 Xpg7/ig1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1387 d7 Xpg7/id1 Gnd Gnd CMOSN w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1388 p7 Xpg7/ip1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1389 Xpg7/x1 an7 Gnd Gnd CMOSN w=18 l=2
++ ad=0 pd=0 as=0 ps=0
+M1390 Xpg7/ny1 Xpg7/nx1 Xpg7/ip1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1391 p7 Xpg7/ip1 Gnd Gnd CMOSN w=32 l=2
++ ad=260 pd=124 as=0 ps=0
+M1392 Xpg7/inp1 Xpg7/x1 Xpg7/ny1 Gnd CMOSN w=24 l=2
++ ad=144 pd=60 as=0 ps=0
+M1393 ng7 Xpg7/ig1 Gnd Gnd CMOSN w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1394 Xpg7/ig1 Xpg7/y1 Xpg7/x1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1395 Xpg7/id1 Xpg7/y1 vdd Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1396 d7 Xpg7/id1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1397 Xpg7/y1 Xpg7/nx1 Xpg7/inp1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1398 np8 Xpg8/inp1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1399 Xpg8/x1 an8 vdd vdd CMOSP w=36 l=2
++ ad=180 pd=82 as=0 ps=0
+M1400 Gnd Xpg8/ny1 Xpg8/ig1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=144 ps=60
+M1401 np8 Xpg8/inp1 Gnd Gnd CMOSN w=32 l=2
++ ad=260 pd=124 as=0 ps=0
+M1402 bn8 Gnd Xpg8/ny1 vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=60 ps=34
+M1403 Xpg8/x1 Xpg8/ny1 Xpg8/id1 Gnd CMOSN w=24 l=2
++ ad=330 pd=162 as=144 ps=60
+M1404 an8 Gnd Xpg8/nx1 vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=60 ps=34
+M1405 Xpg8/ny1 vdd bn8 Gnd CMOSN w=8 l=2
++ ad=280 pd=142 as=0 ps=0
+M1406 Xpg8/y1 bn8 Gnd Gnd CMOSN w=18 l=2
++ ad=330 pd=162 as=0 ps=0
+M1407 Xpg8/nx1 vdd an8 Gnd CMOSN w=8 l=2
++ ad=40 pd=26 as=0 ps=0
+M1408 Xpg8/ip1 Xpg8/x1 Xpg8/y1 Gnd CMOSN w=24 l=2
++ ad=144 pd=60 as=0 ps=0
+M1409 Xpg8/y1 bn8 vdd vdd CMOSP w=36 l=2
++ ad=180 pd=82 as=0 ps=0
+M1410 ng8 Xpg8/ig1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1411 d8 Xpg8/id1 Gnd Gnd CMOSN w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1412 p8 Xpg8/ip1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1413 Xpg8/x1 an8 Gnd Gnd CMOSN w=18 l=2
++ ad=0 pd=0 as=0 ps=0
+M1414 Xpg8/ny1 Xpg8/nx1 Xpg8/ip1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1415 p8 Xpg8/ip1 Gnd Gnd CMOSN w=32 l=2
++ ad=260 pd=124 as=0 ps=0
+M1416 Xpg8/inp1 Xpg8/x1 Xpg8/ny1 Gnd CMOSN w=24 l=2
++ ad=144 pd=60 as=0 ps=0
+M1417 ng8 Xpg8/ig1 Gnd Gnd CMOSN w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1418 Xpg8/ig1 Xpg8/y1 Xpg8/x1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1419 Xpg8/id1 Xpg8/y1 vdd Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1420 d8 Xpg8/id1 vdd vdd CMOSP w=24 l=2
++ ad=120 pd=58 as=0 ps=0
+M1421 Xpg8/y1 Xpg8/nx1 Xpg8/inp1 Gnd CMOSN w=24 l=2
++ ad=0 pd=0 as=0 ps=0
+M1422 Xds1/x1 s1 Gnd Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1423 Xds1/j Xds1/x2 Gnd Gnd CMOSN w=8 l=2
++ ad=32 pd=24 as=0 ps=0
+M1424 Xds1/x3 clk Xds1/j Gnd CMOSN w=8 l=2
++ ad=40 pd=26 as=0 ps=0
+M1425 Xds1/x3 Xds1/x2 vdd vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=0 ps=0
+M1426 Xds1/i Xds1/x1 Xds1/x2 Gnd CMOSN w=6 l=2
++ ad=24 pd=20 as=30 ps=22
+M1427 sum1 Xds1/x3 vdd vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=0 ps=0
+M1428 Gnd clk Xds1/i Gnd CMOSN w=6 l=2
++ ad=0 pd=0 as=0 ps=0
+M1429 sum1 Xds1/x3 Gnd Gnd CMOSN w=6 l=2
++ ad=30 pd=22 as=0 ps=0
+M1430 Xds1/x1 clk Xds1/k vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=48 ps=32
+M1431 Xds1/k s1 vdd vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=0 ps=0
+M1432 Xds1/x2 clk vdd vdd CMOSP w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1433 s1 Xsm1/is1 vdd vdd CMOSP w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1434 Xsm1/ncin cin vdd vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=0 ps=0
+M1435 Xsm1/cbin vdd cin Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1436 Xsm1/is1 Xsm1/ncin np1 Gnd CMOSN w=20 l=2
++ ad=120 pd=52 as=0 ps=0
+M1437 cin Gnd Xsm1/cbin vdd CMOSP w=8 l=2
++ ad=0 pd=0 as=40 ps=26
+M1438 s1 Xsm1/is1 Gnd Gnd CMOSN w=40 l=2
++ ad=200 pd=90 as=0 ps=0
+M1439 p1 Xsm1/cbin Xsm1/is1 Gnd CMOSN w=20 l=2
++ ad=0 pd=0 as=0 ps=0
+M1440 Xsm1/ncin cin Gnd Gnd CMOSN w=6 l=2
++ ad=30 pd=22 as=0 ps=0
+M1441 Xds2/x1 s2 Gnd Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1442 Xds2/j Xds2/x2 Gnd Gnd CMOSN w=8 l=2
++ ad=32 pd=24 as=0 ps=0
+M1443 Xds2/x3 clk Xds2/j Gnd CMOSN w=8 l=2
++ ad=40 pd=26 as=0 ps=0
+M1444 Xds2/x3 Xds2/x2 vdd vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=0 ps=0
+M1445 Xds2/i Xds2/x1 Xds2/x2 Gnd CMOSN w=6 l=2
++ ad=24 pd=20 as=30 ps=22
+M1446 sum2 Xds2/x3 vdd vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=0 ps=0
+M1447 Gnd clk Xds2/i Gnd CMOSN w=6 l=2
++ ad=0 pd=0 as=0 ps=0
+M1448 sum2 Xds2/x3 Gnd Gnd CMOSN w=6 l=2
++ ad=30 pd=22 as=0 ps=0
+M1449 Xds2/x1 clk Xds2/k vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=48 ps=32
+M1450 Xds2/k s2 vdd vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=0 ps=0
+M1451 Xds2/x2 clk vdd vdd CMOSP w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1452 s2 Xsm2/is2 vdd vdd CMOSP w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1453 Xsm2/is2 ib1 np2 Gnd CMOSN w=20 l=2
++ ad=120 pd=52 as=0 ps=0
+M1454 p2 c1 Xsm2/is2 Gnd CMOSN w=20 l=2
++ ad=0 pd=0 as=0 ps=0
+M1455 s2 Xsm2/is2 Gnd Gnd CMOSN w=40 l=2
++ ad=200 pd=90 as=0 ps=0
+M1456 Xds4/x1 s4 Gnd Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1457 Xds4/j Xds4/x2 Gnd Gnd CMOSN w=8 l=2
++ ad=32 pd=24 as=0 ps=0
+M1458 Xds4/x3 clk Xds4/j Gnd CMOSN w=8 l=2
++ ad=40 pd=26 as=0 ps=0
+M1459 Xds4/x3 Xds4/x2 vdd vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=0 ps=0
+M1460 Xds4/i Xds4/x1 Xds4/x2 Gnd CMOSN w=6 l=2
++ ad=24 pd=20 as=30 ps=22
+M1461 sum4 Xds4/x3 vdd vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=0 ps=0
+M1462 Gnd clk Xds4/i Gnd CMOSN w=6 l=2
++ ad=0 pd=0 as=0 ps=0
+M1463 sum4 Xds4/x3 Gnd Gnd CMOSN w=6 l=2
++ ad=30 pd=22 as=0 ps=0
+M1464 Xds4/x1 clk Xds4/k vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=48 ps=32
+M1465 Xds4/k s4 vdd vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=0 ps=0
+M1466 Xds4/x2 clk vdd vdd CMOSP w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1467 Xds3/x1 s3 Gnd Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1468 Xds3/j Xds3/x2 Gnd Gnd CMOSN w=8 l=2
++ ad=32 pd=24 as=0 ps=0
+M1469 Xds3/x3 clk Xds3/j Gnd CMOSN w=8 l=2
++ ad=40 pd=26 as=0 ps=0
+M1470 Xds3/x3 Xds3/x2 vdd vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=0 ps=0
+M1471 Xds3/i Xds3/x1 Xds3/x2 Gnd CMOSN w=6 l=2
++ ad=24 pd=20 as=30 ps=22
+M1472 sum3 Xds3/x3 vdd vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=0 ps=0
+M1473 Gnd clk Xds3/i Gnd CMOSN w=6 l=2
++ ad=0 pd=0 as=0 ps=0
+M1474 sum3 Xds3/x3 Gnd Gnd CMOSN w=6 l=2
++ ad=30 pd=22 as=0 ps=0
+M1475 Xds3/x1 clk Xds3/k vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=48 ps=32
+M1476 Xds3/k s3 vdd vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=0 ps=0
+M1477 Xds3/x2 clk vdd vdd CMOSP w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1478 s3 Xsm3/is2 vdd vdd CMOSP w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1479 Xsm3/is2 ib2 np3 Gnd CMOSN w=20 l=2
++ ad=120 pd=52 as=0 ps=0
+M1480 p3 c2 Xsm3/is2 Gnd CMOSN w=20 l=2
++ ad=0 pd=0 as=0 ps=0
+M1481 s3 Xsm3/is2 Gnd Gnd CMOSN w=40 l=2
++ ad=200 pd=90 as=0 ps=0
+M1482 Xds5/x1 s5 Gnd Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1483 Xds5/j Xds5/x2 Gnd Gnd CMOSN w=8 l=2
++ ad=32 pd=24 as=0 ps=0
+M1484 Xds5/x3 clk Xds5/j Gnd CMOSN w=8 l=2
++ ad=40 pd=26 as=0 ps=0
+M1485 Xds5/x3 Xds5/x2 vdd vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=0 ps=0
+M1486 Xds5/i Xds5/x1 Xds5/x2 Gnd CMOSN w=6 l=2
++ ad=24 pd=20 as=30 ps=22
+M1487 sum5 Xds5/x3 vdd vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=0 ps=0
+M1488 Gnd clk Xds5/i Gnd CMOSN w=6 l=2
++ ad=0 pd=0 as=0 ps=0
+M1489 sum5 Xds5/x3 Gnd Gnd CMOSN w=6 l=2
++ ad=30 pd=22 as=0 ps=0
+M1490 Xds5/x1 clk Xds5/k vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=48 ps=32
+M1491 Xds5/k s5 vdd vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=0 ps=0
+M1492 Xds5/x2 clk vdd vdd CMOSP w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1493 s5 Xsm5/is1 vdd vdd CMOSP w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1494 Xsm5/ncin cin1 vdd vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=0 ps=0
+M1495 Xsm5/cbin vdd cin1 Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1496 Xsm5/is1 Xsm5/ncin np5 Gnd CMOSN w=20 l=2
++ ad=120 pd=52 as=0 ps=0
+M1497 cin1 Gnd Xsm5/cbin vdd CMOSP w=8 l=2
++ ad=0 pd=0 as=40 ps=26
+M1498 s5 Xsm5/is1 Gnd Gnd CMOSN w=40 l=2
++ ad=200 pd=90 as=0 ps=0
+M1499 p5 Xsm5/cbin Xsm5/is1 Gnd CMOSN w=20 l=2
++ ad=0 pd=0 as=0 ps=0
+M1500 Xsm5/ncin cin1 Gnd Gnd CMOSN w=6 l=2
++ ad=30 pd=22 as=0 ps=0
+M1501 s4 Xsm4/is2 vdd vdd CMOSP w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1502 Xsm4/is2 ib3 np4 Gnd CMOSN w=20 l=2
++ ad=120 pd=52 as=0 ps=0
+M1503 p4 c3 Xsm4/is2 Gnd CMOSN w=20 l=2
++ ad=0 pd=0 as=0 ps=0
+M1504 s4 Xsm4/is2 Gnd Gnd CMOSN w=40 l=2
++ ad=200 pd=90 as=0 ps=0
+M1505 cin1 Xgate/nn vdd vdd CMOSP w=28 l=2
++ ad=0 pd=0 as=0 ps=0
+M1506 cin1 Xgate/nn Gnd Gnd CMOSN w=8 l=2
++ ad=0 pd=0 as=0 ps=0
+M1507 Xgate/nmode mode Gnd Gnd CMOSN w=8 l=2
++ ad=40 pd=26 as=0 ps=0
+M1508 cin1 Xgate/nn vdd vdd CMOSP w=28 l=2
++ ad=0 pd=0 as=0 ps=0
+M1509 Xgate/nmid Xgate/nmode Gnd Gnd CMOSN w=32 l=2
++ ad=192 pd=76 as=0 ps=0
+M1510 Xgate/nmode mode vdd vdd CMOSP w=16 l=2
++ ad=80 pd=42 as=0 ps=0
+M1511 Gnd Xgate/nn cin1 Gnd CMOSN w=8 l=2
++ ad=0 pd=0 as=0 ps=0
+M1512 vdd Xgate/nn cin1 vdd CMOSP w=28 l=2
++ ad=0 pd=0 as=0 ps=0
+M1513 Gnd Xgate/nn cin1 Gnd CMOSN w=8 l=2
++ ad=0 pd=0 as=0 ps=0
+M1514 Xgate/nn Xgate/nmode vdd vdd CMOSP w=16 l=2
++ ad=96 pd=44 as=0 ps=0
+M1515 vdd Xgate/nn cin1 vdd CMOSP w=28 l=2
++ ad=0 pd=0 as=0 ps=0
+M1516 Xgate/nn c4 Xgate/nmid Gnd CMOSN w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1517 cin1 Xgate/nn Gnd Gnd CMOSN w=8 l=2
++ ad=0 pd=0 as=0 ps=0
+M1518 vdd c4 Xgate/nn vdd CMOSP w=16 l=2
++ ad=0 pd=0 as=0 ps=0
+M1519 Xds6/x1 s6 Gnd Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1520 Xds6/j Xds6/x2 Gnd Gnd CMOSN w=8 l=2
++ ad=32 pd=24 as=0 ps=0
+M1521 Xds6/x3 clk Xds6/j Gnd CMOSN w=8 l=2
++ ad=40 pd=26 as=0 ps=0
+M1522 Xds6/x3 Xds6/x2 vdd vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=0 ps=0
+M1523 Xds6/i Xds6/x1 Xds6/x2 Gnd CMOSN w=6 l=2
++ ad=24 pd=20 as=30 ps=22
+M1524 sum6 Xds6/x3 vdd vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=0 ps=0
+M1525 Gnd clk Xds6/i Gnd CMOSN w=6 l=2
++ ad=0 pd=0 as=0 ps=0
+M1526 sum6 Xds6/x3 Gnd Gnd CMOSN w=6 l=2
++ ad=30 pd=22 as=0 ps=0
+M1527 Xds6/x1 clk Xds6/k vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=48 ps=32
+M1528 Xds6/k s6 vdd vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=0 ps=0
+M1529 Xds6/x2 clk vdd vdd CMOSP w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1530 s6 Xsm6/is2 vdd vdd CMOSP w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1531 Xsm6/is2 ib5 np6 Gnd CMOSN w=20 l=2
++ ad=120 pd=52 as=0 ps=0
+M1532 p6 c5 Xsm6/is2 Gnd CMOSN w=20 l=2
++ ad=0 pd=0 as=0 ps=0
+M1533 s6 Xsm6/is2 Gnd Gnd CMOSN w=40 l=2
++ ad=200 pd=90 as=0 ps=0
+M1534 Xds7/x1 s7 Gnd Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1535 Xds7/j Xds7/x2 Gnd Gnd CMOSN w=8 l=2
++ ad=32 pd=24 as=0 ps=0
+M1536 Xds7/x3 clk Xds7/j Gnd CMOSN w=8 l=2
++ ad=40 pd=26 as=0 ps=0
+M1537 Xds7/x3 Xds7/x2 vdd vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=0 ps=0
+M1538 Xds7/i Xds7/x1 Xds7/x2 Gnd CMOSN w=6 l=2
++ ad=24 pd=20 as=30 ps=22
+M1539 sum7 Xds7/x3 vdd vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=0 ps=0
+M1540 Gnd clk Xds7/i Gnd CMOSN w=6 l=2
++ ad=0 pd=0 as=0 ps=0
+M1541 sum7 Xds7/x3 Gnd Gnd CMOSN w=6 l=2
++ ad=30 pd=22 as=0 ps=0
+M1542 Xds7/x1 clk Xds7/k vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=48 ps=32
+M1543 Xds7/k s7 vdd vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=0 ps=0
+M1544 Xds7/x2 clk vdd vdd CMOSP w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1545 s7 Xsm7/is2 vdd vdd CMOSP w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1546 Xsm7/is2 ib6 np7 Gnd CMOSN w=20 l=2
++ ad=120 pd=52 as=0 ps=0
+M1547 p7 c6 Xsm7/is2 Gnd CMOSN w=20 l=2
++ ad=0 pd=0 as=0 ps=0
+M1548 s7 Xsm7/is2 Gnd Gnd CMOSN w=40 l=2
++ ad=200 pd=90 as=0 ps=0
+M1549 Xds8/x1 s8 Gnd Gnd CMOSN w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1550 Xds8/j Xds8/x2 Gnd Gnd CMOSN w=8 l=2
++ ad=32 pd=24 as=0 ps=0
+M1551 Xds8/x3 clk Xds8/j Gnd CMOSN w=8 l=2
++ ad=40 pd=26 as=0 ps=0
+M1552 Xds8/x3 Xds8/x2 vdd vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=0 ps=0
+M1553 Xds8/i Xds8/x1 Xds8/x2 Gnd CMOSN w=6 l=2
++ ad=24 pd=20 as=30 ps=22
+M1554 sum8 Xds8/x3 vdd vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=0 ps=0
+M1555 Gnd clk Xds8/i Gnd CMOSN w=6 l=2
++ ad=0 pd=0 as=0 ps=0
+M1556 sum8 Xds8/x3 Gnd Gnd CMOSN w=6 l=2
++ ad=30 pd=22 as=0 ps=0
+M1557 Xds8/x1 clk Xds8/k vdd CMOSP w=12 l=2
++ ad=60 pd=34 as=48 ps=32
+M1558 Xds8/k s8 vdd vdd CMOSP w=12 l=2
++ ad=0 pd=0 as=0 ps=0
+M1559 Xds8/x2 clk vdd vdd CMOSP w=4 l=2
++ ad=20 pd=18 as=0 ps=0
+M1560 s8 Xsm8/is2 vdd vdd CMOSP w=32 l=2
++ ad=160 pd=74 as=0 ps=0
+M1561 Xsm8/is2 ib7 np8 Gnd CMOSN w=20 l=2
++ ad=120 pd=52 as=0 ps=0
+M1562 p8 c7 Xsm8/is2 Gnd CMOSN w=20 l=2
++ ad=0 pd=0 as=0 ps=0
+M1563 s8 Xsm8/is2 Gnd Gnd CMOSN w=40 l=2
++ ad=200 pd=90 as=0 ps=0
+C0 vdd Xds7/x2 8.84fF
+C1 vdd ib5 9.40fF
+C2 Xdb2/x2 vdd 9.08fF
+C3 c2 p3 8.10fF
+C4 vdd np2 11.62fF
+C5 vdd ng8 8.38fF
+C6 vdd Xda4/x2 9.08fF
+C7 vdd np5 9.60fF
+C8 vdd c6 10.87fF
+C9 vdd np6 15.27fF
+C10 vdd Xda1/x2 9.08fF
+C11 vdd Xpg7/x1 9.66fF
+C12 vdd ng6 8.79fF
+C13 vdd s5 12.56fF
+C14 vdd Xda3/x2 9.08fF
+C15 vdd an5 12.76fF
+C16 vdd Xpg1/x1 9.66fF
+C17 vdd Xds1/x2 8.84fF
+C18 vdd an8 12.76fF
+C19 vdd c4 8.26fF
+C20 vdd Xdb3/x2 9.08fF
+C21 vdd Xds5/x2 8.84fF
+C22 vdd ib2 9.40fF
+C23 p5 np6 8.91fF
+C24 vdd Xdb5/x2 9.08fF
+C25 vdd ib7 10.62fF
+C26 vdd Xdc4/x2 8.84fF
+C27 vdd bn5 13.16fF
+C28 vdd Xdb8/x2 9.08fF
+C29 vdd bn8 12.76fF
+C30 vdd Xgate/nn 11.33fF
+C31 vdd cin1 15.67fF
+C32 vdd np3 9.20fF
+C33 vdd Xpg3/x1 9.66fF
+C34 vdd Xdb6/x2 9.08fF
+C35 vdd Xds2/x2 8.84fF
+C36 vdd np8 8.38fF
+C37 vdd Xda7/x2 9.08fF
+C38 vdd Xds6/x2 8.84fF
+C39 vdd ib3 10.62fF
+C40 vdd Xda5/x2 9.08fF
+C41 p6 ib7 9.31fF
+C42 vdd c1 14.11fF
+C43 vdd Xpg5/x1 9.66fF
+C44 vdd Xda8/x2 9.08fF
+C45 vdd Xpg8/x1 9.66fF
+C46 vdd ng7 8.38fF
+C47 vdd c5 13.30fF
+C48 vdd np4 12.03fF
+C49 vdd Xdb7/x2 9.08fF
+C50 vdd an6 13.16fF
+C51 vdd Xpg2/x1 9.66fF
+C52 vdd ng1 9.60fF
+C53 vdd an2 12.76fF
+C54 vdd clk 351.87fF
+C55 vdd Xda6/x2 9.08fF
+C56 bn1 vdd 12.76fF
+C57 vdd Xds3/x2 8.84fF
+C58 vdd bn4 12.76fF
+C59 vdd bn6 13.16fF
+C60 vdd Xds8/x2 8.84fF
+C61 vdd ib6 17.10fF
+C62 vdd Xpg4/x1 9.66fF
+C63 vdd ng3 8.38fF
+C64 bn2 vdd 12.76fF
+C65 vdd Xdc8/x2 8.84fF
+C66 vdd c2 10.47fF
+C67 vdd an4 12.76fF
+C68 vdd np7 10.41fF
+C69 vdd c7 10.47fF
+C70 vdd an1 12.76fF
+C71 vdd an3 12.76fF
+C72 vdd Xpg6/x1 9.66fF
+C73 vdd ng5 8.38fF
+C74 vdd np1 9.60fF
+C75 vdd Gnd 77.05fF
+C76 vdd bn3 12.76fF
+C77 vdd ng2 9.20fF
+C78 vdd c3 10.47fF
+C79 np5 p7 8.91fF
+C80 vdd Xda2/x2 9.08fF
+C81 clk Gnd 69.25fF
+C82 vdd ng4 8.79fF
+C83 Xdb1/x2 vdd 9.08fF
+C84 vdd bn7 12.76fF
+C85 vdd Xds4/x2 8.84fF
+C86 vdd ib1 9.40fF
+C87 vdd Xdb4/x2 9.08fF
+C88 vdd an7 12.76fF
+C89 p8 Gnd 148.89fF
+C90 np8 Gnd 152.64fF
+C91 ib7 Gnd 52.75fF
+C92 c7 Gnd 39.87fF
+C93 s8 Gnd 24.31fF
+C94 p7 Gnd 143.94fF
+C95 np7 Gnd 146.86fF
+C96 ib6 Gnd 32.78fF
+C97 c6 Gnd 29.77fF
+C98 s7 Gnd 21.54fF
+C99 p6 Gnd 157.06fF
+C100 np6 Gnd 180.21fF
+C101 ib5 Gnd 34.73fF
+C102 c5 Gnd 19.12fF
+C103 s6 Gnd 43.85fF
+C104 mode Gnd 14.72fF
+C105 Xgate/nn Gnd 36.89fF
+C106 p4 Gnd 136.64fF
+C107 np4 Gnd 122.77fF
+C108 ib3 Gnd 46.63fF
+C109 c3 Gnd 38.82fF
+C110 cin1 Gnd 20.98fF
+C111 s5 Gnd 21.66fF
+C112 p3 Gnd 26.95fF
+C113 np3 Gnd 28.34fF
+C114 ib2 Gnd 39.68fF
+C115 c2 Gnd 33.66fF
+C116 s3 Gnd 23.94fF
+C117 s4 Gnd 22.96fF
+C118 p2 Gnd 27.29fF
+C119 np2 Gnd 25.86fF
+C120 ib1 Gnd 25.36fF
+C121 c1 Gnd 14.03fF
+C122 s2 Gnd 23.73fF
+C123 s1 Gnd 33.84fF
+C124 Xpg8/ig1 Gnd 12.98fF
+C125 Xpg8/id1 Gnd 17.51fF
+C126 an8 Gnd 20.23fF
+C127 Xpg8/ny1 Gnd 32.66fF
+C128 bn8 Gnd 19.43fF
+C129 ng7 Gnd 125.55fF
+C130 Xpg7/ig1 Gnd 12.98fF
+C131 Xpg7/id1 Gnd 17.51fF
+C132 Xpg7/ny1 Gnd 32.66fF
+C133 bn7 Gnd 22.89fF
+C134 d6 Gnd 24.32fF
+C135 ng6 Gnd 20.70fF
+C136 Xpg6/ig1 Gnd 12.98fF
+C137 Xpg6/id1 Gnd 17.51fF
+C138 an6 Gnd 20.55fF
+C139 Xpg6/ny1 Gnd 32.66fF
+C140 bn6 Gnd 22.85fF
+C141 d5 Gnd 153.11fF
+C142 ng5 Gnd 20.70fF
+C143 Xpg5/ig1 Gnd 12.98fF
+C144 Xpg5/id1 Gnd 17.51fF
+C145 an5 Gnd 19.50fF
+C146 p5 Gnd 27.99fF
+C147 np5 Gnd 28.52fF
+C148 Xpg5/ny1 Gnd 32.66fF
+C149 bn5 Gnd 23.15fF
+C150 d8 Gnd 28.55fF
+C151 d7 Gnd 117.75fF
+C152 ng8 Gnd 20.70fF
+C153 Xpg4/ig1 Gnd 12.98fF
+C154 Xpg4/id1 Gnd 17.51fF
+C155 Xpg4/ny1 Gnd 32.66fF
+C156 ng3 Gnd 21.10fF
+C157 Xpg3/ig1 Gnd 12.98fF
+C158 Xpg3/id1 Gnd 17.51fF
+C159 Xpg3/ny1 Gnd 32.66fF
+C160 d4 Gnd 98.05fF
+C161 d3 Gnd 74.18fF
+C162 ng4 Gnd 87.09fF
+C163 d2 Gnd 74.98fF
+C164 ng2 Gnd 21.25fF
+C165 Xpg2/ig1 Gnd 12.98fF
+C166 Xpg2/id1 Gnd 17.51fF
+C167 Xpg2/ny1 Gnd 32.66fF
+C168 d1 Gnd 77.48fF
+C169 ng1 Gnd 81.38fF
+C170 Xpg1/ig1 Gnd 12.98fF
+C171 Xpg1/id1 Gnd 17.51fF
+C172 p1 Gnd 73.20fF
+C173 np1 Gnd 97.67fF
+C174 Xpg1/ny1 Gnd 32.66fF
+C175 Xda8/x1 Gnd 9.39fF
+C176 a8 Gnd 10.34fF
+C177 an7 Gnd 20.14fF
+C178 Xda7/x1 Gnd 9.39fF
+C179 a7 Gnd 10.34fF
+C180 Xdb8/x1 Gnd 9.39fF
+C181 b8 Gnd 9.86fF
+C182 c8 Gnd 64.93fF
+C183 Xda6/x1 Gnd 9.39fF
+C184 a6 Gnd 9.86fF
+C185 Xdb7/x1 Gnd 9.39fF
+C186 b7 Gnd 10.66fF
+C187 Xda5/x1 Gnd 9.39fF
+C188 a5 Gnd 10.52fF
+C189 Xdb6/x1 Gnd 9.39fF
+C190 b6 Gnd 10.15fF
+C191 Xdb5/x1 Gnd 9.39fF
+C192 b5 Gnd 10.34fF
+C193 an3 Gnd 8.01fF
+C194 Xda3/x1 Gnd 9.39fF
+C195 a3 Gnd 8.83fF
+C196 an4 Gnd 8.01fF
+C197 Xda4/x1 Gnd 9.39fF
+C198 a4 Gnd 8.83fF
+C199 bn4 Gnd 11.92fF
+C200 Xdb4/x1 Gnd 9.39fF
+C201 b4 Gnd 8.46fF
+C202 an2 Gnd 8.01fF
+C203 Xda2/x1 Gnd 9.39fF
+C204 a2 Gnd 8.64fF
+C205 c4 Gnd 77.11fF
+C206 bn3 Gnd 11.92fF
+C207 Xdb3/x1 Gnd 9.39fF
+C208 b3 Gnd 9.39fF
+C209 Gnd Gnd 1842.60fF
+C210 an1 Gnd 8.01fF
+C211 Xda1/x1 Gnd 9.39fF
+C212 clk Gnd 858.06fF
+C213 a1 Gnd 9.02fF
+C214 vdd Gnd 1406.66fF
+C215 bn2 Gnd 11.92fF
+C216 Xdb2/x1 Gnd 9.39fF
+C217 b2 Gnd 8.64fF
+C218 bn1 Gnd 11.92fF
+C219 Xdb1/x1 Gnd 9.39fF
+C220 b1 Gnd 8.83fF
+
