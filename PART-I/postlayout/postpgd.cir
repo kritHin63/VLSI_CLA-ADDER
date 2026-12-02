@@ -1,0 +1,169 @@
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.global gnd vdd
+
+VDD1 vdd gnd {SUPPLY}
+VXn1 xn1 gnd PULSE(0 {SUPPLY} 2n 100p 100p 4.9n 10n)
+VYn1 yn1 gnd PULSE(0 {SUPPLY} 4n 100p 100p 9.9n 20n)
+Cloadp p1 gnd 4f
+Cloadg g1 gnd 2f
+
+* SPICE3 file created from pgd_m.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 ng1 ig1 Gnd Gnd CMOSN w=8 l=2
++  ad=40 pd=26 as=260 ps=174
+M1001 Gnd id1 d1 Gnd CMOSN w=8 l=2
++  ad=0 pd=0 as=40 ps=26
+M1002 ip1 nx1 ny1 Gnd CMOSN w=8 l=2
++  ad=48 pd=28 as=100 ps=70
+M1003 y1 nx1 inp1 Gnd CMOSN w=8 l=2
++  ad=110 pd=74 as=48 ps=28
+M1004 ig1 y1 x1 Gnd CMOSN w=8 l=2
++  ad=48 pd=28 as=110 ps=74
+M1005 ny1 vdd yn1 Gnd CMOSN w=4 l=2
++  ad=0 pd=0 as=20 ps=18
+M1006 ng1 ig1 vdd vdd CMOSP w=8 l=2
++  ad=40 pd=26 as=280 ps=172
+M1007 id1 ny1 x1 Gnd CMOSN w=8 l=2
++  ad=48 pd=28 as=0 ps=0
+M1008 x1 xn1 Gnd Gnd CMOSN w=6 l=2
++  ad=0 pd=0 as=0 ps=0
+M1009 nx1 vdd xn1 Gnd CMOSN w=4 l=2
++  ad=20 pd=18 as=20 ps=18
+M1010 Gnd ny1 ig1 Gnd CMOSN w=8 l=2
++  ad=0 pd=0 as=0 ps=0
+M1011 y1 x1 ip1 Gnd CMOSN w=8 l=2
++  ad=0 pd=0 as=0 ps=0
+M1012 Gnd inp1 np1 Gnd CMOSN w=8 l=2
++  ad=0 pd=0 as=40 ps=26
+M1013 vdd y1 id1 Gnd CMOSN w=8 l=2
++  ad=304 pd=174 as=0 ps=0
+M1014 nx1 Gnd xn1 vdd CMOSP w=8 l=2
++  ad=40 pd=26 as=40 ps=26
+M1015 vdd id1 d1 vdd CMOSP w=8 l=2
++  ad=0 pd=0 as=40 ps=26
+M1016 y1 yn1 Gnd Gnd CMOSN w=6 l=2
++  ad=0 pd=0 as=0 ps=0
+M1017 vdd inp1 np1 vdd CMOSP w=8 l=2
++  ad=0 pd=0 as=40 ps=26
+M1018 inp1 x1 ny1 Gnd CMOSN w=8 l=2
++  ad=0 pd=0 as=0 ps=0
+M1019 ny1 Gnd yn1 vdd CMOSP w=8 l=2
++  ad=40 pd=26 as=40 ps=26
+M1020 x1 xn1 vdd vdd CMOSP w=12 l=2
++  ad=60 pd=34 as=0 ps=0
+M1021 p1 ip1 Gnd Gnd CMOSN w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+M1022 y1 yn1 vdd vdd CMOSP w=12 l=2
++  ad=60 pd=34 as=0 ps=0
+M1023 p1 ip1 vdd vdd CMOSP w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+C0 nx1 ny1 2.70fF
+C1 Gnd x1 0.44fF
+C2 nx1 inp1 0.12fF
+C3 yn1 vdd 4.18fF
+C4 ig1 Gnd 0.35fF
+C5 vdd ny1 4.59fF
+C6 nx1 y1 0.69fF
+C7 vdd inp1 2.38fF
+C8 id1 y1 0.12fF
+C9 ip1 vdd 2.38fF
+C10 vdd y1 1.25fF
+C11 nx1 x1 1.26fF
+C12 xn1 x1 0.94fF
+C13 id1 d1 0.65fF
+C14 vdd d1 2.44fF
+C15 p1 inp1 0.72fF
+C16 vdd x1 1.25fF
+C17 id1 ig1 0.18fF
+C18 ip1 p1 0.52fF
+C19 ig1 vdd 2.38fF
+C20 np1 vdd 2.44fF
+C21 vdd Gnd 13.77fF
+C22 ig1 ng1 0.52fF
+C23 ng1 Gnd 1.38fF
+C24 yn1 y1 0.94fF
+C25 p1 Gnd 1.15fF
+C26 ny1 y1 4.76fF
+C27 ip1 inp1 0.11fF
+C28 nx1 vdd 3.74fF
+C29 y1 inp1 0.23fF
+C30 xn1 vdd 4.24fF
+C31 id1 vdd 4.31fF
+C32 ip1 y1 0.23fF
+C33 ny1 x1 0.94fF
+C34 ig1 ny1 0.12fF
+C35 id1 ng1 0.41fF
+C36 np1 inp1 0.65fF
+C37 ng1 vdd 1.24fF
+C38 ip1 x1 0.12fF
+C39 y1 x1 1.99fF
+C40 ip1 Gnd 0.18fF
+C41 p1 vdd 1.36fF
+C42 y1 Gnd 0.44fF
+C43 d1 Gnd 3.67fF
+C44 ng1 Gnd 2.57fF
+C45 ig1 Gnd 1.88fF
+C46 id1 Gnd 1.88fF
+C47 xn1 Gnd 9.29fF
+C48 np1 Gnd 2.07fF
+C49 inp1 Gnd 2.68fF
+C50 p1 Gnd 0.79fF
+C51 ny1 Gnd 22.01fF
+C52 y1 Gnd 17.71fF
+C53 yn1 Gnd 7.91fF
+C54 Gnd Gnd 27.68fF
+C55 x1 Gnd 23.82fF
+C56 nx1 Gnd 20.23fF
+C57 ip1 Gnd 1.88fF
+C58 vdd Gnd 32.77fF
+
+.tran 1p 25n
+
+.control
+  set color2=blue
+  set color3=red
+  run
+
+  * 1. Propagate (p1 & np1) delays from xn1
+  meas tran tp_lh  TRIG v(xn1) VAL=0.9 RISE=1 TARG v(p1)  VAL=0.9 RISE=1
+  meas tran tnp_hl TRIG v(xn1) VAL=0.9 RISE=1 TARG v(np1) VAL=0.9 FALL=1
+
+  * 2. Generate-bar (ng1) delays from xn1
+  meas tran tng_lh TRIG v(xn1) VAL=0.9 RISE=1 TARG v(ng1) VAL=0.9 RISE=1
+  meas tran tng_hl TRIG v(xn1) VAL=0.9 FALL=2 TARG v(ng1) VAL=0.9 FALL=1
+
+  * 3. Delete/Kill (d1) delays from yn1
+  meas tran td_lh  TRIG v(yn1) VAL=0.9 RISE=1 TARG v(d1)  VAL=0.9 RISE=1
+  meas tran td_hl  TRIG v(yn1) VAL=0.9 FALL=1 TARG v(d1)  VAL=0.9 FALL=2
+
+  * 4. Average Power
+  meas tran avg_i AVG i(VDD1) from=0n to=25n
+
+  let tp_ps  = tp_lh  * 1e12
+  let tnp_ps = tnp_hl * 1e12
+  let tng_r  = tng_lh * 1e12
+  let tng_f  = tng_hl * 1e12
+  let td_r   = td_lh  * 1e12
+  let td_f   = td_hl  * 1e12
+  let pwr_uw = -avg_i * 1.8 * 1e6
+
+  echo "================================================================="
+  echo "  PGD BLOCK TIMING & POWER SUMMARY (Full-Swing p1, np1, ng1, d1)"
+  echo "================================================================="
+  echo "  xn1 -> p1  (Rise) : $&tp_ps ps"
+  echo "  xn1 -> np1 (Fall) : $&tnp_ps ps"
+  echo "  xn1 -> ng1 (Rise) : $&tng_r ps"
+  echo "  xn1 -> ng1 (Fall) : $&tng_f ps"
+  echo "  yn1 -> d1  (Rise) : $&td_r ps"
+  echo "  yn1 -> d1  (Fall) : $&td_f ps"
+  echo "-----------------------------------------------------------------"
+  echo "  Average Power     : $&pwr_uw uW"
+  echo "================================================================="
+
+  set curplottitle="Manyam-Krithin-2025102109-Q5-pgd-postlayout"
+ plot v(x1) v(y1)+2 v(p1)+4 v(np1)+6 v(ng1)+8 v(d1)+10
+.endc
+.end

@@ -1,0 +1,297 @@
+CLA block (manchester) - POST-LAYOUT, extracted from cla_m.mag
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.global gnd vdd
+
+VDD1 vdd gnd {SUPPLY}
+
+*==================================
+* STIMULUS: 12 slots of 5 ns (slot k starts at 5k ns, edges 100 ps)
+* Every bit is ALWAYS exactly one of  P (propagate) / G (generate) / K (kill)
+*   P : p=1 np=0 ng=1 d=0      G : p=0 np=1 ng=0 d=0      K : p=0 np=1 ng=1 d=1
+* so no carry node is ever left floating.
+*
+* slot  Cin  bit1 bit2 bit3 bit4   expected C4C3C2C1
+*  0    0    P    P    P    P      0000
+*  1    1    P    P    P    P      1111   (worst-case rise)
+*  2    0    P    P    P    P      0000   (worst-case fall)
+*  3    0    G    P    P    P      1111   (G at LSB ripples to C4)
+*  4    1    K    P    P    P      0000   (K at LSB blocks Cin)
+*  5    0    P    G    P    P      1110
+*  6    1    P    K    P    P      0001
+*  7    0    P    P    G    P      1100
+*  8    1    P    P    K    P      0011
+*  9    0    P    P    P    G      1000   (single-stage generate)
+* 10    1    P    P    P    K      0111
+* 11    1    G    K    P    G      1001   (mixed)
+*==================================
+
+Vcin cin gnd PWL(0 0 5n 0 5.1n {SUPPLY} 10n {SUPPLY} 10.1n 0 20n 0 20.1n {SUPPLY}
++ 25n {SUPPLY} 25.1n 0 30n 0 30.1n {SUPPLY} 35n {SUPPLY} 35.1n 0 40n 0 40.1n {SUPPLY}
++ 45n {SUPPLY} 45.1n 0 50n 0 50.1n {SUPPLY})
+
+* ---- bit 1 : G in slot 3 and 11, K in slot 4
+Vp1  p1  gnd PWL(0 {SUPPLY} 15n {SUPPLY} 15.1n 0 25n 0 25.1n {SUPPLY} 55n {SUPPLY} 55.1n 0)
+Vnp1 np1 gnd PWL(0 0 15n 0 15.1n {SUPPLY} 25n {SUPPLY} 25.1n 0 55n 0 55.1n {SUPPLY})
+Vng1 ng1 gnd PWL(0 {SUPPLY} 15n {SUPPLY} 15.1n 0 20n 0 20.1n {SUPPLY} 55n {SUPPLY} 55.1n 0)
+Vd1  d1  gnd PWL(0 0 20n 0 20.1n {SUPPLY} 25n {SUPPLY} 25.1n 0)
+
+* ---- bit 2 : G in slot 5, K in slot 6 and 11
+Vp2  p2  gnd PWL(0 {SUPPLY} 25n {SUPPLY} 25.1n 0 35n 0 35.1n {SUPPLY} 55n {SUPPLY} 55.1n 0)
+Vnp2 np2 gnd PWL(0 0 25n 0 25.1n {SUPPLY} 35n {SUPPLY} 35.1n 0 55n 0 55.1n {SUPPLY})
+Vng2 ng2 gnd PWL(0 {SUPPLY} 25n {SUPPLY} 25.1n 0 30n 0 30.1n {SUPPLY})
+Vd2  d2  gnd PWL(0 0 30n 0 30.1n {SUPPLY} 35n {SUPPLY} 35.1n 0 55n 0 55.1n {SUPPLY})
+
+* ---- bit 3 : G in slot 7, K in slot 8
+Vp3  p3  gnd PWL(0 {SUPPLY} 35n {SUPPLY} 35.1n 0 45n 0 45.1n {SUPPLY})
+Vnp3 np3 gnd PWL(0 0 35n 0 35.1n {SUPPLY} 45n {SUPPLY} 45.1n 0)
+Vng3 ng3 gnd PWL(0 {SUPPLY} 35n {SUPPLY} 35.1n 0 40n 0 40.1n {SUPPLY})
+Vd3  d3  gnd PWL(0 0 40n 0 40.1n {SUPPLY} 45n {SUPPLY} 45.1n 0)
+
+* ---- bit 4 : G in slot 9 and 11, K in slot 10
+Vp4  p4  gnd PWL(0 {SUPPLY} 45n {SUPPLY} 45.1n 0)
+Vnp4 np4 gnd PWL(0 0 45n 0 45.1n {SUPPLY})
+Vng4 ng4 gnd PWL(0 {SUPPLY} 45n {SUPPLY} 45.1n 0 50n 0 50.1n {SUPPLY} 55n {SUPPLY} 55.1n 0)
+Vd4  d4  gnd PWL(0 0 50n 0 50.1n {SUPPLY} 55n {SUPPLY} 55.1n 0)
+
+* External 2fF loads driven by the per-stage output buffers
+Clin cin gnd 2f
+Cl1  c1  gnd 2f
+Cl2  c2  gnd 2f
+Cl3  c3  gnd 2f
+Cl4  c4  gnd 2f
+
+* SPICE3 file created from cla_m.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 c1 ib1 vdd vdd CMOSP w=10 l=2
++  ad=50 pd=30 as=392 ps=232
+M1001 c4 ib4 vdd vdd CMOSP w=10 l=2
++  ad=50 pd=30 as=0 ps=0
+M1002 ic3 np3 ic2 vdd CMOSP w=12 l=2
++  ad=128 pd=70 as=128 ps=70
+M1003 Gnd d2 ic2 Gnd CMOSN w=4 l=2
++  ad=276 pd=192 as=64 ps=46
+M1004 ic1 p1 cin Gnd CMOSN w=6 l=2
++  ad=64 pd=46 as=30 ps=22
+M1005 vdd ng2 ic2 vdd CMOSP w=8 l=2
++  ad=0 pd=0 as=0 ps=0
+M1006 ib1 ic1 vdd vdd CMOSP w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+M1007 ib4 ic4 vdd vdd CMOSP w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+M1008 ib2 ic2 Gnd Gnd CMOSN w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+M1009 ic3 p3 ic2 Gnd CMOSN w=6 l=2
++  ad=64 pd=46 as=0 ps=0
+M1010 Gnd d3 ic3 Gnd CMOSN w=4 l=2
++  ad=0 pd=0 as=0 ps=0
+M1011 c2 ib2 vdd vdd CMOSP w=10 l=2
++  ad=50 pd=30 as=0 ps=0
+M1012 c4 ib4 Gnd Gnd CMOSN w=5 l=2
++  ad=25 pd=20 as=0 ps=0
+M1013 ic4 np4 ic3 vdd CMOSP w=12 l=2
++  ad=68 pd=36 as=0 ps=0
+M1014 c3 ib3 Gnd Gnd CMOSN w=5 l=2
++  ad=25 pd=20 as=0 ps=0
+M1015 vdd ng3 ic3 vdd CMOSP w=8 l=2
++  ad=0 pd=0 as=0 ps=0
+M1016 ib2 ic2 vdd vdd CMOSP w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+M1017 c3 ib3 vdd vdd CMOSP w=10 l=2
++  ad=50 pd=30 as=0 ps=0
+M1018 Gnd d1 ic1 Gnd CMOSN w=4 l=2
++  ad=0 pd=0 as=0 ps=0
+M1019 ic2 p2 ic1 Gnd CMOSN w=6 l=2
++  ad=0 pd=0 as=0 ps=0
+M1020 ic1 np1 cin vdd CMOSP w=12 l=2
++  ad=128 pd=70 as=60 ps=34
+M1021 Gnd d4 ic4 Gnd CMOSN w=4 l=2
++  ad=0 pd=0 as=34 ps=24
+M1022 ic4 p4 ic3 Gnd CMOSN w=6 l=2
++  ad=0 pd=0 as=0 ps=0
+M1023 ic2 np2 ic1 vdd CMOSP w=12 l=2
++  ad=0 pd=0 as=0 ps=0
+M1024 ib1 ic1 Gnd Gnd CMOSN w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+M1025 vdd ng1 ic1 vdd CMOSP w=8 l=2
++  ad=0 pd=0 as=0 ps=0
+M1026 c2 ib2 Gnd Gnd CMOSN w=5 l=2
++  ad=25 pd=20 as=0 ps=0
+M1027 ib3 ic3 vdd vdd CMOSP w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+M1028 vdd ng4 ic4 vdd CMOSP w=8 l=2
++  ad=0 pd=0 as=0 ps=0
+M1029 c1 ib1 Gnd Gnd CMOSN w=5 l=2
++  ad=25 pd=20 as=0 ps=0
+M1030 ib4 ic4 Gnd Gnd CMOSN w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+M1031 ib3 ic3 Gnd Gnd CMOSN w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+C0 ng3 vdd 5.16fF
+C1 c3 Gnd 0.90fF
+C2 d3 Gnd 0.24fF
+C3 np3 vdd 4.21fF
+C4 ic2 ib2 0.52fF
+C5 Gnd c1 0.90fF
+C6 vdd ib2 3.47fF
+C7 ic3 c3 0.54fF
+C8 c2 Gnd 0.90fF
+C9 vdd np4 4.21fF
+C10 d4 Gnd 0.24fF
+C11 vdd np1 4.21fF
+C12 vdd c4 1.13fF
+C13 ib3 Gnd 0.90fF
+C14 Gnd p4 0.24fF
+C15 ib1 Gnd 0.90fF
+C16 Gnd p1 0.24fF
+C17 ib3 ic3 0.52fF
+C18 p2 Gnd 0.24fF
+C19 vdd cin 0.85fF
+C20 ic3 vdd 5.13fF
+C21 vdd ic4 3.47fF
+C22 vdd ng4 5.16fF
+C23 c3 vdd 1.13fF
+C24 c1 ic1 0.54fF
+C25 vdd c1 1.13fF
+C26 ng2 vdd 5.16fF
+C27 c2 ic2 0.54fF
+C28 np2 vdd 4.21fF
+C29 c2 vdd 1.13fF
+C30 Gnd ib2 0.90fF
+C31 vdd ic1 5.13fF
+C32 vdd ic2 5.13fF
+C33 ib1 ic1 0.52fF
+C34 ib3 vdd 3.47fF
+C35 p3 Gnd 0.24fF
+C36 Gnd c4 0.90fF
+C37 vdd ib1 3.47fF
+C38 vdd ng1 5.16fF
+C39 d1 Gnd 0.24fF
+C40 d2 Gnd 0.24fF
+C41 vdd ib4 3.47fF
+C42 Gnd Gnd 18.24fF
+C43 d4 Gnd 6.51fF
+C44 p4 Gnd 6.03fF
+C45 d3 Gnd 6.51fF
+C46 p3 Gnd 6.03fF
+C47 d2 Gnd 6.51fF
+C48 p2 Gnd 6.03fF
+C49 d1 Gnd 6.51fF
+C50 p1 Gnd 6.03fF
+C51 c4 Gnd 4.22fF
+C52 ib4 Gnd 8.32fF
+C53 ic4 Gnd 8.32fF
+C54 c3 Gnd 4.22fF
+C55 ib3 Gnd 10.20fF
+C56 ic3 Gnd 11.55fF
+C57 c2 Gnd 4.22fF
+C58 ib2 Gnd 10.20fF
+C59 ic2 Gnd 9.36fF
+C60 c1 Gnd 4.22fF
+C61 ib1 Gnd 10.20fF
+C62 ic1 Gnd 11.55fF
+C63 cin Gnd 3.15fF
+C64 ng4 Gnd 1.58fF
+C65 np4 Gnd 1.58fF
+C66 ng3 Gnd 1.58fF
+C67 np3 Gnd 1.58fF
+C68 ng2 Gnd 1.58fF
+C69 np2 Gnd 1.58fF
+C70 ng1 Gnd 1.58fF
+C71 np1 Gnd 1.58fF
+
+
+.tran 1p 60n
+
+.control
+  set color2=blue
+  set color3=red
+  run
+
+  * DELAYS (buffered outputs c1..c4) ----------------------------
+  meas tran tr_c1 TRIG v(cin) VAL=0.9 RISE=1 TARG v(c1) VAL=0.9 RISE=1
+  meas tran tr_c2 TRIG v(cin) VAL=0.9 RISE=1 TARG v(c2) VAL=0.9 RISE=1
+  meas tran tr_c3 TRIG v(cin) VAL=0.9 RISE=1 TARG v(c3) VAL=0.9 RISE=1
+  meas tran tr_c4 TRIG v(cin) VAL=0.9 RISE=1 TARG v(c4) VAL=0.9 RISE=1
+
+  meas tran tf_c1 TRIG v(cin) VAL=0.9 FALL=1 TARG v(c1) VAL=0.9 FALL=1
+  meas tran tf_c2 TRIG v(cin) VAL=0.9 FALL=1 TARG v(c2) VAL=0.9 FALL=1
+  meas tran tf_c3 TRIG v(cin) VAL=0.9 FALL=1 TARG v(c3) VAL=0.9 FALL=1
+  meas tran tf_c4 TRIG v(cin) VAL=0.9 FALL=1 TARG v(c4) VAL=0.9 FALL=1
+
+  meas tran tr_ic4 TRIG v(cin) VAL=0.9 RISE=1 TARG v(ic4) VAL=0.9 RISE=1
+  meas tran tf_ic4 TRIG v(cin) VAL=0.9 FALL=1 TARG v(ic4) VAL=0.9 FALL=1
+
+  meas tran tg1_c4 TRIG v(ng1) VAL=0.9 FALL=1 TARG v(c4) VAL=0.9 RISE=2
+  meas tran tk1_c4 TRIG v(d1)  VAL=0.9 RISE=1 TARG v(c4) VAL=0.9 FALL=2
+  meas tran tg4_c4 TRIG v(ng4) VAL=0.9 FALL=1 TARG v(c4) VAL=0.9 RISE=5
+
+  meas tran slew_r_c4 TRIG v(c4) VAL=0.18 RISE=1 TARG v(c4) VAL=1.62 RISE=1
+  meas tran slew_f_c4 TRIG v(c4) VAL=1.62 FALL=1 TARG v(c4) VAL=0.18 FALL=1
+  meas tran avg_i AVG i(VDD1) from=0n to=60n
+
+  let tr1_ps   = tr_c1*1e12
+  let tr2_ps   = tr_c2*1e12
+  let tr3_ps   = tr_c3*1e12
+  let tr4_ps   = tr_c4*1e12
+  let tf1_ps   = tf_c1*1e12
+  let tf2_ps   = tf_c2*1e12
+  let tf3_ps   = tf_c3*1e12
+  let tf4_ps   = tf_c4*1e12
+  let tri4_ps  = tr_ic4*1e12
+  let tfi4_ps  = tf_ic4*1e12
+  let tg1_ps   = tg1_c4*1e12
+  let tk1_ps   = tk1_c4*1e12
+  let tg4_ps   = tg4_c4*1e12
+  let sr_c4_ps = slew_r_c4*1e12
+  let sf_c4_ps = slew_f_c4*1e12
+  let pwr_uw   = -avg_i*1.8*1e6
+
+  echo "================================================================="
+  echo "  4-BIT MANCHESTER CLA (OPTIMISED BUFFERED) : FUNCTIONAL CHECK"
+  echo "================================================================="
+  echo "  slot  Cin  b1 b2 b3 b4   expect C4C3C2C1    "
+  echo "   0    0    P  P  P  P          0000          "
+  echo "   1    1    P  P  P  P          1111          "
+  echo "   2    0    P  P  P  P          0000          "
+  echo "   3    0    G  P  P  P          1111          "
+  echo "   4    1    K  P  P  P          0000          "
+  echo "   5    0    P  G  P  P          1110          "
+  echo "   6    1    P  K  P  P          0001          "
+  echo "   7    0    P  P  G  P          1100          "
+  echo "   8    1    P  P  K  P          0011          "
+  echo "   9    0    P  P  P  G          1000          "
+  echo "  10    1    P  P  P  K          0111          "
+  echo "  11    1    G  K  P  G          1001          "
+  echo "-----------------------------------------------------------------"
+  echo "================================================================="
+  echo "  TIMING (50% to 50%) & SLOPE AT C4 (10% to 90%)"
+  echo "================================================================="
+  echo "  Cin -> C1 rise : $&tr1_ps ps       Cin -> C1 fall : $&tf1_ps ps"
+  echo "  Cin -> C2 rise : $&tr2_ps ps       Cin -> C2 fall : $&tf2_ps ps"
+  echo "  Cin -> C3 rise : $&tr3_ps ps       Cin -> C3 fall : $&tf3_ps ps"
+  echo "  Cin -> C4 rise : $&tr4_ps ps       Cin -> C4 fall : $&tf4_ps ps"
+  echo "  Cin -> ic4 rise: $&tri4_ps ps      Cin -> ic4 fall: $&tfi4_ps ps  (chain only)"
+  echo "-----------------------------------------------------------------"
+  echo "  C4 Rise Slew (10-90%) : $&sr_c4_ps ps"
+  echo "  C4 Fall Slew (10-90%) : $&sf_c4_ps ps"
+  echo "-----------------------------------------------------------------"
+  echo "  G1 (ng1) -> C4 rise, 4-stage path : $&tg1_ps ps"
+  echo "  K1 (d1)  -> C4 fall, 4-stage path : $&tk1_ps ps"
+  echo "  G4 (ng4) -> C4 rise, 1-stage path : $&tg4_ps ps"
+  echo "-----------------------------------------------------------------"
+  echo "  Average power : $&pwr_uw uW"
+  echo "================================================================="
+
+  set curplottitle="Manyam-Krithin-2025102109-Q5-cla-postlayout"
+ plot v(cin) v(c1)+2 v(c2)+4 v(c3)+6 v(c4)+8
+
+  plot v(cin) v(ic1)+2 v(ic2)+4 v(ic3)+6 v(ic4)+8
+  plot v(p1) v(p2)+2 v(p3)+4 v(p4)+6
+  plot v(ng1) v(ng2)+2 v(ng3)+4 v(ng4)+6
+  plot v(d1) v(d2)+2 v(d3)+4 v(d4)+6
+.endc
+.end

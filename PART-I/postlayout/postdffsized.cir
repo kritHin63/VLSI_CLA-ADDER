@@ -1,0 +1,74 @@
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.global gnd vdd
+
+VDD1 vdd gnd {SUPPLY}
+VD   d   gnd PULSE(0 {SUPPLY} 2n 100p 100p 9.9n 20n)
+Vclk clk gnd PULSE(0 {SUPPLY} 5n 100p 100p 4.9n 10n)
+Cload q gnd 2f
+
+* Initialize x3 high so Q starts cleanly at 0V
+.ic v(x3)=1.8
+
+* SPICE3 file created from dff_m.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 x1 d Gnd Gnd CMOSN w=4 l=2
++  ad=20 pd=18 as=120 ps=88
+M1001 j x2 Gnd Gnd CMOSN w=8 l=2
++  ad=32 pd=24 as=0 ps=0
+M1002 x3 clk j Gnd CMOSN w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+M1003 x3 x2 vdd vdd CMOSP w=12 l=2
++  ad=60 pd=34 as=200 ps=120
+M1004 i x1 x2 Gnd CMOSN w=6 l=2
++  ad=24 pd=20 as=30 ps=22
+M1005 q x3 vdd vdd CMOSP w=12 l=2
++  ad=60 pd=34 as=0 ps=0
+M1006 Gnd clk i Gnd CMOSN w=6 l=2
++  ad=0 pd=0 as=0 ps=0
+M1007 q x3 Gnd Gnd CMOSN w=6 l=2
++  ad=30 pd=22 as=0 ps=0
+M1008 x1 clk k vdd CMOSP w=12 l=2
++  ad=60 pd=34 as=48 ps=32
+M1009 k d vdd vdd CMOSP w=12 l=2
++  ad=0 pd=0 as=0 ps=0
+M1010 x2 clk vdd vdd CMOSP w=4 l=2
++  ad=20 pd=18 as=0 ps=0
+C0 x1 vdd 1.41fF
+C1 vdd x3 5.01fF
+C2 vdd clk 6.67fF
+C3 q vdd 1.55fF
+C4 clk x2 0.18fF
+C5 vdd x2 8.84fF
+C6 Gnd clk 0.41fF
+C7 d clk 0.35fF
+C8 x1 clk 0.81fF
+C9 vdd d 3.96fF
+C10 Gnd Gnd 16.59fF
+C11 q Gnd 0.85fF
+C12 x1 Gnd 6.75fF
+C13 x3 Gnd 4.48fF
+C14 x2 Gnd 3.33fF
+C15 clk Gnd 16.30fF
+C16 d Gnd 4.26fF
+
+
+.tran 10p 30n
+
+* Delay Measurements for Q (Clock-to-Q)
+.meas tran tcq_lh trig v(clk) val=0.9 rise=1 targ v(q) val=0.9 rise=1
+.meas tran tcq_hl trig v(clk) val=0.9 rise=2 targ v(q) val=0.9 fall=1
+.meas tran tcq_avg param='(tcq_lh + tcq_hl)/2'
+.meas tran avg_current AVG i(VDD1) from=0n to=30n
+.meas tran avg_power param='-avg_current * SUPPLY'
+.meas tran PDP param='avg_power * tcq_avg'
+
+.control
+set color2=blue
+run
+set curplottitle="Manyam-Krithin-2025102109-Q5-dff-postlayout-sized"
+plot v(d) v(clk)+2 v(q)+4
+.endc
+.end

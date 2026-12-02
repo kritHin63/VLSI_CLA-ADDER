@@ -1,0 +1,118 @@
+sum block S2..S4 - POST-LAYOUT, extracted from sum_m.mag
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param WN_INT={4*LAMBDA}
+.param WP_INT={8*LAMBDA}
+.global gnd vdd
+
+* s2..s4 take inputs from c1,c2,c3 and ib1,ib2,ib3 from CLA unit 
+VDD1 vdd gnd {SUPPLY}
+
+* True carry c1 and inverted carry ib1 from CLA output buffer
+Vc1  c1  gnd PWL(0 0 5n 0 5.1n {SUPPLY} 10n {SUPPLY} 10.1n 0 20n 0 20.1n {SUPPLY}
++ 25n {SUPPLY} 25.1n 0 30n 0 30.1n {SUPPLY} 35n {SUPPLY} 35.1n 0 40n 0 40.1n {SUPPLY}
++ 45n {SUPPLY} 45.1n 0 50n 0 50.1n {SUPPLY})
+
+Vib1 ib1 gnd PWL(0 {SUPPLY} 5n {SUPPLY} 5.1n 0 10n 0 10.1n {SUPPLY} 20n {SUPPLY} 20.1n 0
++ 25n 0 25.1n {SUPPLY} 30n {SUPPLY} 30.1n 0 35n 0 35.1n {SUPPLY} 40n {SUPPLY} 40.1n 0
++ 45n 0 45.1n {SUPPLY} 50n {SUPPLY} 50.1n 0)
+
+Vp2  p2  gnd PWL(0 {SUPPLY} 15n {SUPPLY} 15.1n 0 25n 0 25.1n {SUPPLY} 55n {SUPPLY} 55.1n 0)
+Vnp2 np2 gnd PWL(0 0 15n 0 15.1n {SUPPLY} 25n {SUPPLY} 25.1n 0 55n 0 55.1n {SUPPLY})
+
+Cs2 s2 gnd 2f
+
+* SPICE3 file created from sum_msized.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 s2 is2 vdd vdd CMOSP w=32 l=2
++  ad=160 pd=74 as=160 ps=74
+M1001 is2 ib1 np2 Gnd CMOSN w=20 l=2
++  ad=120 pd=52 as=100 ps=50
+M1002 p2 c1 is2 Gnd CMOSN w=20 l=2
++  ad=100 pd=50 as=0 ps=0
+M1003 s2 is2 Gnd Gnd CMOSN w=40 l=2
++  ad=200 pd=90 as=200 ps=90
+C0 vdd ib1 5.53fF
+C1 c1 is2 0.24fF
+C2 s2 vdd 1.97fF
+C3 c1 vdd 8.94fF
+C4 Gnd np2 0.90fF
+C5 is2 vdd 5.53fF
+C6 p2 Gnd 0.90fF
+C7 Gnd Gnd 8.27fF
+C8 p2 Gnd 4.61fF
+C9 np2 Gnd 4.61fF
+C10 s2 Gnd 2.16fF
+C11 ib1 Gnd 3.57fF
+C12 c1 Gnd 3.57fF
+C13 is2 Gnd 6.45fF
+
+
+.tran 1p 60n
+
+.control
+  set color2=blue
+  set color3=red
+  run
+
+  * -----------------------------------------------------------------
+  * TIMELINE OF INPUTS & EXPECTED S2 = P2 XOR C1:
+  * 0..5ns   : P2=1, C1=0 -> S2 = 1
+  * 5..10ns  : P2=1, C1=1 -> S2 = 0  (C1 rises at 5ns   -> S2 falls)
+  * 10..15ns : P2=1, C1=0 -> S2 = 1  (C1 falls at 10ns  -> S2 rises)
+  * 15..20ns : P2=0, C1=0 -> S2 = 0  (P2 falls at 15ns  -> S2 falls)
+  * 20..25ns : P2=0, C1=1 -> S2 = 1  (C1 rises at 20ns  -> S2 rises)
+  * 25..30ns : P2=1, C1=0 -> S2 = 1  (Both switch at 25ns)
+  * 55..60ns : P2=0, C1=1 -> S2 = 1  (P2 falls at 55ns  -> S2 rises)
+  * -----------------------------------------------------------------
+
+  * 1. C1 -> S2 Delays (when P2=1 at 5ns and 10ns, and when P2=0 at 20ns)
+  meas tran td_c1_s2_hl TRIG v(c1) VAL=0.9 RISE=1 TARG v(s2) VAL=0.9 FALL=1
+  meas tran td_c1_s2_lh TRIG v(c1) VAL=0.9 FALL=1 TARG v(s2) VAL=0.9 RISE=1
+  meas tran td_c1_s2_p0 TRIG v(c1) VAL=0.9 RISE=2 TARG v(s2) VAL=0.9 RISE=2
+
+  * 2. P2 -> S2 Delays (at 15ns when C1=0, and at 55ns when C1=1)
+  meas tran td_p2_s2_hl TRIG v(p2) VAL=0.9 FALL=1 TARG v(s2) VAL=0.9 FALL=2
+  meas tran td_p2_s2_lh TRIG v(p2) VAL=0.9 FALL=2 TARG v(s2) VAL=0.9 RISE=5
+
+  * 3. S2 10%-90% Rise and Fall Slew Times
+  meas tran slew_r_s2 TRIG v(s2) VAL=0.18 RISE=1 TARG v(s2) VAL=1.62 RISE=1
+  meas tran slew_f_s2 TRIG v(s2) VAL=1.62 FALL=1 TARG v(s2) VAL=0.18 FALL=1
+
+  * 4. Average Power
+  meas tran avg_i AVG i(VDD1) from=0n to=60n
+
+  let t_c1_hl_ps = td_c1_s2_hl * 1e12
+  let t_c1_lh_ps = td_c1_s2_lh * 1e12
+  let t_c1_p0_ps = td_c1_s2_p0 * 1e12
+  let t_p2_hl_ps = td_p2_s2_hl * 1e12
+  let t_p2_lh_ps = td_p2_s2_lh * 1e12
+  let sr_s2_ps   = slew_r_s2   * 1e12
+  let sf_s2_ps   = slew_f_s2   * 1e12
+  let pwr_uw     = -avg_i * 1.8 * 1e6
+
+  echo "================================================================="
+  echo "  SUM BLOCK (S2 = P2 XOR C1) 4-TRANSISTOR TIMING & POWER SUMMARY"
+  echo "================================================================="
+  echo "  C1 -> S2 Fall (P2=1, 5ns)  : $&t_c1_hl_ps ps"
+  echo "  C1 -> S2 Rise (P2=1, 10ns) : $&t_c1_lh_ps ps"
+  echo "  C1 -> S2 Rise (P2=0, 20ns) : $&t_c1_p0_ps ps"
+  echo "-----------------------------------------------------------------"
+  echo "  P2 -> S2 Fall (C1=0, 15ns) : $&t_p2_hl_ps ps"
+  echo "  P2 -> S2 Rise (C1=1, 55ns) : $&t_p2_lh_ps ps"
+  echo "-----------------------------------------------------------------"
+  echo "  S2 Rise Slew (10-90%)      : $&sr_s2_ps ps"
+  echo "  S2 Fall Slew (10-90%)      : $&sf_s2_ps ps"
+  echo "  Average Power              : $&pwr_uw uW"
+  echo "================================================================="
+
+  set curplottitle="Manyam-Krithin-2025102109-Q3-sum-post-layout-sized"
+  plot v(c1) v(ib1)+2 v(p2)+4 v(is2)+6 v(s2)+8  
+
+  * Plot 2: Zoomed-in view of c1/ib1 and s2 transition at 5ns
+  plot v(c1) v(ib1) v(s2) xlimit 4.95n 5.35n title "Zoomed C1/IB1 & S2 Transition at 5ns"
+.endc
+.end
