@@ -1328,7 +1328,7 @@ Vper per gnd {PER*1e9}
   * shrink the clock period until a sum goes wrong
   set tmin = 0
   set pass = 1
-  foreach per 8e-9 6e-9 5e-9 4.5e-9 4e-9 3.8e-9 3.6e-9 3.4e-9 3.2e-9 3e-9 2.8e-9 2.6e-9 2.4e-9 2.2e-9 2e-9
+  foreach per 2e-9 1.8e-9 1.7e-9 1.75e-9 1.7e-1
     if $pass = 1
       alterparam PER=$per
       reset
