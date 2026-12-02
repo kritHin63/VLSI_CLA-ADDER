@@ -1,0 +1,43 @@
+* SPICE3 file created from dffout_msized.ext - technology: scmos
+
+.option scale=1u
+
+M1000 x1 d Gnd Gnd nfet w=4 l=2
++  ad=20 pd=18 as=120 ps=88
+M1001 j x2 Gnd Gnd nfet w=8 l=2
++  ad=32 pd=24 as=0 ps=0
+M1002 x3 clk j Gnd nfet w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+M1003 x3 x2 vdd vdd pfet w=12 l=2
++  ad=60 pd=34 as=200 ps=120
+M1004 i x1 x2 Gnd nfet w=6 l=2
++  ad=24 pd=20 as=30 ps=22
+M1005 q x3 vdd vdd pfet w=12 l=2
++  ad=60 pd=34 as=0 ps=0
+M1006 Gnd clk i Gnd nfet w=6 l=2
++  ad=0 pd=0 as=0 ps=0
+M1007 q x3 Gnd Gnd nfet w=6 l=2
++  ad=30 pd=22 as=0 ps=0
+M1008 x1 clk k vdd pfet w=12 l=2
++  ad=60 pd=34 as=48 ps=32
+M1009 k d vdd vdd pfet w=12 l=2
++  ad=0 pd=0 as=0 ps=0
+M1010 x2 clk vdd vdd pfet w=4 l=2
++  ad=20 pd=18 as=0 ps=0
+C0 q vdd 1.55fF
+C1 vdd d 3.96fF
+C2 x1 clk 0.81fF
+C3 x1 vdd 1.41fF
+C4 clk x2 0.18fF
+C5 x3 vdd 5.01fF
+C6 clk d 0.35fF
+C7 Gnd clk 0.41fF
+C8 vdd clk 6.67fF
+C9 vdd x2 8.84fF
+C10 Gnd Gnd 16.59fF
+C11 q Gnd 0.85fF
+C12 x1 Gnd 6.75fF
+C13 x3 Gnd 4.48fF
+C14 x2 Gnd 3.33fF
+C15 clk Gnd 16.30fF
+C16 d Gnd 4.26fF

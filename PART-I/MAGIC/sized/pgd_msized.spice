@@ -1,0 +1,111 @@
+* SPICE3 file created from pgd_msized.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 np1 inp1 vdd vdd CMOSP w=24 l=2
++  ad=120 pd=58 as=840 ps=396
+M1001 x1 xn1 vdd vdd CMOSP w=36 l=2
++  ad=180 pd=82 as=0 ps=0
+M1002 Gnd ny1 ig1 Gnd CMOSN w=24 l=2
++  ad=940 pd=446 as=144 ps=60
+M1003 np1 inp1 Gnd Gnd CMOSN w=32 l=2
++  ad=160 pd=74 as=0 ps=0
+M1004 yn1 Gnd ny1 vdd CMOSP w=12 l=2
++  ad=60 pd=34 as=60 ps=34
+M1005 x1 ny1 id1 Gnd CMOSN w=24 l=2
++  ad=330 pd=162 as=144 ps=60
+M1006 xn1 Gnd nx1 vdd CMOSP w=12 l=2
++  ad=60 pd=34 as=60 ps=34
+M1007 ny1 vdd yn1 Gnd CMOSN w=8 l=2
++  ad=280 pd=142 as=40 ps=26
+M1008 y1 yn1 Gnd Gnd CMOSN w=18 l=2
++  ad=330 pd=162 as=0 ps=0
+M1009 nx1 vdd xn1 Gnd CMOSN w=8 l=2
++  ad=40 pd=26 as=40 ps=26
+M1010 ip1 x1 y1 Gnd CMOSN w=24 l=2
++  ad=144 pd=60 as=0 ps=0
+M1011 y1 yn1 vdd vdd CMOSP w=36 l=2
++  ad=180 pd=82 as=0 ps=0
+M1012 ng1 ig1 vdd vdd CMOSP w=24 l=2
++  ad=120 pd=58 as=0 ps=0
+M1013 d1 id1 Gnd Gnd CMOSN w=32 l=2
++  ad=160 pd=74 as=0 ps=0
+M1014 p1 ip1 vdd vdd CMOSP w=24 l=2
++  ad=120 pd=58 as=0 ps=0
+M1015 x1 xn1 Gnd Gnd CMOSN w=18 l=2
++  ad=0 pd=0 as=0 ps=0
+M1016 ny1 nx1 ip1 Gnd CMOSN w=24 l=2
++  ad=0 pd=0 as=0 ps=0
+M1017 p1 ip1 Gnd Gnd CMOSN w=32 l=2
++  ad=160 pd=74 as=0 ps=0
+M1018 inp1 x1 ny1 Gnd CMOSN w=24 l=2
++  ad=144 pd=60 as=0 ps=0
+M1019 ng1 ig1 Gnd Gnd CMOSN w=32 l=2
++  ad=160 pd=74 as=0 ps=0
+M1020 ig1 y1 x1 Gnd CMOSN w=24 l=2
++  ad=0 pd=0 as=0 ps=0
+M1021 id1 y1 vdd Gnd CMOSN w=24 l=2
++  ad=0 pd=0 as=216 ps=130
+M1022 d1 id1 vdd vdd CMOSP w=24 l=2
++  ad=120 pd=58 as=0 ps=0
+M1023 y1 nx1 inp1 Gnd CMOSN w=24 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 yn1 ny1 0.42fF
+C1 Gnd yn1 0.12fF
+C2 xn1 x1 1.46fF
+C3 vdd y1 3.20fF
+C4 x1 nx1 4.89fF
+C5 xn1 nx1 2.23fF
+C6 ip1 inp1 2.14fF
+C7 ny1 y1 3.10fF
+C8 id1 x1 0.41fF
+C9 yn1 x1 0.85fF
+C10 nx1 inp1 0.41fF
+C11 id1 ng1 0.41fF
+C12 vdd ny1 1.39fF
+C13 Gnd vdd 5.24fF
+C14 yn1 nx1 0.54fF
+C15 ig1 vdd 4.40fF
+C16 vdd np1 3.77fF
+C17 Gnd ny1 1.22fF
+C18 ig1 ny1 0.41fF
+C19 Gnd np1 0.41fF
+C20 x1 y1 2.14fF
+C21 vdd ip1 4.51fF
+C22 nx1 y1 3.00fF
+C23 vdd p1 1.97fF
+C24 vdd x1 9.66fF
+C25 xn1 vdd 10.26fF
+C26 ny1 ip1 1.82fF
+C27 ny1 x1 0.54fF
+C28 Gnd p1 0.41fF
+C29 Gnd x1 1.73fF
+C30 vdd ng1 3.77fF
+C31 vdd nx1 3.45fF
+C32 np1 ip1 1.22fF
+C33 Gnd xn1 0.12fF
+C34 ig1 x1 0.54fF
+C35 vdd inp1 4.40fF
+C36 id1 vdd 6.49fF
+C37 vdd d1 1.97fF
+C38 Gnd ng1 0.41fF
+C39 Gnd nx1 1.36fF
+C40 yn1 vdd 10.26fF
+C41 id1 ny1 2.80fF
+C42 Gnd d1 0.41fF
+C43 ig1 id1 0.65fF
+C44 d1 Gnd 13.61fF
+C45 ng1 Gnd 17.18fF
+C46 ig1 Gnd 12.98fF
+C47 id1 Gnd 17.51fF
+C48 xn1 Gnd 6.32fF
+C49 p1 Gnd 13.61fF
+C50 np1 Gnd 17.18fF
+C51 y1 Gnd 4.14fF
+C52 nx1 Gnd 5.05fF
+C53 x1 Gnd 6.46fF
+C54 ip1 Gnd 5.12fF
+C55 inp1 Gnd 4.93fF
+C56 ny1 Gnd 32.66fF
+C57 yn1 Gnd 10.23fF
+C58 Gnd Gnd 24.16fF

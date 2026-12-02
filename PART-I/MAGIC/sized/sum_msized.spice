@@ -1,0 +1,26 @@
+* SPICE3 file created from sum_msized.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 s2 is2 vdd vdd CMOSP w=32 l=2
++  ad=160 pd=74 as=160 ps=74
+M1001 is2 ib1 np2 Gnd CMOSN w=20 l=2
++  ad=120 pd=52 as=100 ps=50
+M1002 p2 c1 is2 Gnd CMOSN w=20 l=2
++  ad=100 pd=50 as=0 ps=0
+M1003 s2 is2 Gnd Gnd CMOSN w=40 l=2
++  ad=200 pd=90 as=200 ps=90
+C0 vdd ib1 5.53fF
+C1 c1 is2 0.24fF
+C2 s2 vdd 1.97fF
+C3 c1 vdd 8.94fF
+C4 Gnd np2 0.90fF
+C5 is2 vdd 5.53fF
+C6 p2 Gnd 0.90fF
+C7 Gnd Gnd 8.27fF
+C8 p2 Gnd 4.61fF
+C9 np2 Gnd 4.61fF
+C10 s2 Gnd 2.16fF
+C11 ib1 Gnd 3.57fF
+C12 c1 Gnd 3.57fF
+C13 is2 Gnd 6.45fF

@@ -1,0 +1,37 @@
+* SPICE3 file created from dff_msized.ext - technology: scmos
+
+.option scale=1u
+
+M1000 x3 x2 vdd vdd pfet w=18 l=2
++  ad=90 pd=46 as=170 ps=98
+M1001 x1 d Gnd Gnd nfet w=4 l=2
++  ad=20 pd=18 as=110 ps=74
+M1002 i x1 x2 Gnd nfet w=6 l=2
++  ad=24 pd=20 as=30 ps=22
+M1003 Gnd clk i Gnd nfet w=6 l=2
++  ad=0 pd=0 as=0 ps=0
+M1004 j x2 Gnd Gnd nfet w=12 l=2
++  ad=48 pd=32 as=0 ps=0
+M1005 x3 clk j Gnd nfet w=12 l=2
++  ad=60 pd=34 as=0 ps=0
+M1006 x1 clk k vdd pfet w=12 l=2
++  ad=60 pd=34 as=48 ps=32
+M1007 k d vdd vdd pfet w=12 l=2
++  ad=0 pd=0 as=0 ps=0
+M1008 x2 clk vdd vdd pfet w=4 l=2
++  ad=20 pd=18 as=0 ps=0
+C0 clk vdd 9.53fF
+C1 x2 vdd 9.08fF
+C2 x1 vdd 1.41fF
+C3 x3 vdd 1.55fF
+C4 clk x2 0.18fF
+C5 d vdd 5.39fF
+C6 x1 clk 2.43fF
+C7 clk d 0.51fF
+C8 Gnd clk 0.41fF
+C9 Gnd Gnd 15.70fF
+C10 x3 Gnd 0.85fF
+C11 x1 Gnd 9.39fF
+C12 x2 Gnd 3.33fF
+C13 clk Gnd 18.94fF
+C14 d Gnd 5.21fF
