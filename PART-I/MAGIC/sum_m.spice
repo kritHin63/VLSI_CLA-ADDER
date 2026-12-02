@@ -1,0 +1,26 @@
+* SPICE3 file created from sum_m.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 is2 ib1 np2 Gnd nfet w=8 l=2
++  ad=48 pd=28 as=40 ps=26
+M1001 s2 is2 vdd vdd pfet w=8 l=2
++  ad=40 pd=26 as=40 ps=26
+M1002 s2 is2 Gnd Gnd nfet w=8 l=2
++  ad=40 pd=26 as=40 ps=26
+M1003 p2 c1 is2 Gnd nfet w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+C0 np2 Gnd 0.90fF
+C1 ib1 vdd 5.53fF
+C2 vdd s2 1.97fF
+C3 Gnd p2 0.90fF
+C4 vdd c1 8.94fF
+C5 is2 vdd 5.53fF
+C6 is2 c1 0.24fF
+C7 Gnd Gnd 8.27fF
+C8 p2 Gnd 2.48fF
+C9 np2 Gnd 2.48fF
+C10 s2 Gnd 2.16fF
+C11 is2 Gnd 6.45fF
+C12 ib1 Gnd 3.57fF
+C13 c1 Gnd 3.57fF

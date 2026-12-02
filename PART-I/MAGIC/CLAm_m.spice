@@ -1,0 +1,140 @@
+* SPICE3 file created from cla_m.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 c1 ib1 vdd vdd pfet w=10 l=2
++  ad=50 pd=30 as=392 ps=232
+M1001 c4 ib4 vdd vdd pfet w=10 l=2
++  ad=50 pd=30 as=0 ps=0
+M1002 ic3 np3 ic2 vdd pfet w=12 l=2
++  ad=128 pd=70 as=128 ps=70
+M1003 Gnd d2 ic2 Gnd nfet w=4 l=2
++  ad=276 pd=192 as=64 ps=46
+M1004 ic1 p1 cin Gnd nfet w=6 l=2
++  ad=64 pd=46 as=30 ps=22
+M1005 vdd ng2 ic2 vdd pfet w=8 l=2
++  ad=0 pd=0 as=0 ps=0
+M1006 ib1 ic1 vdd vdd pfet w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+M1007 ib4 ic4 vdd vdd pfet w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+M1008 ib2 ic2 Gnd Gnd nfet w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+M1009 ic3 p3 ic2 Gnd nfet w=6 l=2
++  ad=64 pd=46 as=0 ps=0
+M1010 Gnd d3 ic3 Gnd nfet w=4 l=2
++  ad=0 pd=0 as=0 ps=0
+M1011 c2 ib2 vdd vdd pfet w=10 l=2
++  ad=50 pd=30 as=0 ps=0
+M1012 c4 ib4 Gnd Gnd nfet w=5 l=2
++  ad=25 pd=20 as=0 ps=0
+M1013 ic4 np4 ic3 vdd pfet w=12 l=2
++  ad=68 pd=36 as=0 ps=0
+M1014 c3 ib3 Gnd Gnd nfet w=5 l=2
++  ad=25 pd=20 as=0 ps=0
+M1015 vdd ng3 ic3 vdd pfet w=8 l=2
++  ad=0 pd=0 as=0 ps=0
+M1016 ib2 ic2 vdd vdd pfet w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+M1017 c3 ib3 vdd vdd pfet w=10 l=2
++  ad=50 pd=30 as=0 ps=0
+M1018 Gnd d1 ic1 Gnd nfet w=4 l=2
++  ad=0 pd=0 as=0 ps=0
+M1019 ic2 p2 ic1 Gnd nfet w=6 l=2
++  ad=0 pd=0 as=0 ps=0
+M1020 ic1 np1 cin vdd pfet w=12 l=2
++  ad=128 pd=70 as=60 ps=34
+M1021 Gnd d4 ic4 Gnd nfet w=4 l=2
++  ad=0 pd=0 as=34 ps=24
+M1022 ic4 p4 ic3 Gnd nfet w=6 l=2
++  ad=0 pd=0 as=0 ps=0
+M1023 ic2 np2 ic1 vdd pfet w=12 l=2
++  ad=0 pd=0 as=0 ps=0
+M1024 ib1 ic1 Gnd Gnd nfet w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+M1025 vdd ng1 ic1 vdd pfet w=8 l=2
++  ad=0 pd=0 as=0 ps=0
+M1026 c2 ib2 Gnd Gnd nfet w=5 l=2
++  ad=25 pd=20 as=0 ps=0
+M1027 ib3 ic3 vdd vdd pfet w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+M1028 vdd ng4 ic4 vdd pfet w=8 l=2
++  ad=0 pd=0 as=0 ps=0
+M1029 c1 ib1 Gnd Gnd nfet w=5 l=2
++  ad=25 pd=20 as=0 ps=0
+M1030 ib4 ic4 Gnd Gnd nfet w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+M1031 ib3 ic3 Gnd Gnd nfet w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+C0 ng3 vdd 5.16fF
+C1 c3 Gnd 0.90fF
+C2 d3 Gnd 0.24fF
+C3 np3 vdd 4.21fF
+C4 ic2 ib2 0.52fF
+C5 Gnd c1 0.90fF
+C6 vdd ib2 3.47fF
+C7 ic3 c3 0.54fF
+C8 c2 Gnd 0.90fF
+C9 vdd np4 4.21fF
+C10 d4 Gnd 0.24fF
+C11 vdd np1 4.21fF
+C12 vdd c4 1.13fF
+C13 ib3 Gnd 0.90fF
+C14 Gnd p4 0.24fF
+C15 ib1 Gnd 0.90fF
+C16 Gnd p1 0.24fF
+C17 ib3 ic3 0.52fF
+C18 p2 Gnd 0.24fF
+C19 vdd cin 0.85fF
+C20 ic3 vdd 5.13fF
+C21 vdd ic4 3.47fF
+C22 vdd ng4 5.16fF
+C23 c3 vdd 1.13fF
+C24 c1 ic1 0.54fF
+C25 vdd c1 1.13fF
+C26 ng2 vdd 5.16fF
+C27 c2 ic2 0.54fF
+C28 np2 vdd 4.21fF
+C29 c2 vdd 1.13fF
+C30 Gnd ib2 0.90fF
+C31 vdd ic1 5.13fF
+C32 vdd ic2 5.13fF
+C33 ib1 ic1 0.52fF
+C34 ib3 vdd 3.47fF
+C35 p3 Gnd 0.24fF
+C36 Gnd c4 0.90fF
+C37 vdd ib1 3.47fF
+C38 vdd ng1 5.16fF
+C39 d1 Gnd 0.24fF
+C40 d2 Gnd 0.24fF
+C41 vdd ib4 3.47fF
+C42 Gnd Gnd 18.24fF
+C43 d4 Gnd 6.51fF
+C44 p4 Gnd 6.03fF
+C45 d3 Gnd 6.51fF
+C46 p3 Gnd 6.03fF
+C47 d2 Gnd 6.51fF
+C48 p2 Gnd 6.03fF
+C49 d1 Gnd 6.51fF
+C50 p1 Gnd 6.03fF
+C51 c4 Gnd 4.22fF
+C52 ib4 Gnd 8.32fF
+C53 ic4 Gnd 8.32fF
+C54 c3 Gnd 4.22fF
+C55 ib3 Gnd 10.20fF
+C56 ic3 Gnd 11.55fF
+C57 c2 Gnd 4.22fF
+C58 ib2 Gnd 10.20fF
+C59 ic2 Gnd 9.36fF
+C60 c1 Gnd 4.22fF
+C61 ib1 Gnd 10.20fF
+C62 ic1 Gnd 11.55fF
+C63 cin Gnd 3.15fF
+C64 ng4 Gnd 1.58fF
+C65 np4 Gnd 1.58fF
+C66 ng3 Gnd 1.58fF
+C67 np3 Gnd 1.58fF
+C68 ng2 Gnd 1.58fF
+C69 np2 Gnd 1.58fF
+C70 ng1 Gnd 1.58fF
+C71 np1 Gnd 1.58fF
