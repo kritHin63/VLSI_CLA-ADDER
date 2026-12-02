@@ -1,0 +1,451 @@
+4 bit CLA adder with input and output registers 
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param WN_INT={4*LAMBDA}
+.param WP_INT={8*LAMBDA}
+.param PER=2n
+.param TR=100p
+.global gnd vdd
+
+VDD1 vdd gnd {SUPPLY}
+Vclk clk gnd PULSE(0 {SUPPLY} {PER} {TR} {TR} {PER/2-TR} {PER})
+*cin is not an input in the figure so it is tied low
+Vcin cin gnd 0
+
+*inputs change a quarter period before each rising edge
+*edge   1    2    3    4    5    6    7    8    9   10   11   12   13   14   15
+*a       0   15    0   15   15   15   14   10    5    7    8    6    9    0    1
+*b       0    1    0   15    0   15    0    5    5    1    8    3    7   15   15
+*sumin     0   16    0   30   15   30   14   15   10    8   16    9   16   15   16
+Va1  a1  gnd PWL(0 0 {1.75*PER} 0 {1.75*PER+TR} {SUPPLY} {2.75*PER} {SUPPLY} {2.75*PER+TR} 0
++ {3.75*PER} 0 {3.75*PER+TR} {SUPPLY} {6.75*PER} {SUPPLY} {6.75*PER+TR} 0 {8.75*PER} 0
++ {8.75*PER+TR} {SUPPLY} {10.75*PER} {SUPPLY} {10.75*PER+TR} 0 {12.75*PER} 0 {12.75*PER+TR}
++ {SUPPLY} {13.75*PER} {SUPPLY} {13.75*PER+TR} 0 {14.75*PER} 0 {14.75*PER+TR} {SUPPLY})
+Va2  a2  gnd PWL(0 0 {1.75*PER} 0 {1.75*PER+TR} {SUPPLY} {2.75*PER} {SUPPLY} {2.75*PER+TR} 0
++ {3.75*PER} 0 {3.75*PER+TR} {SUPPLY} {8.75*PER} {SUPPLY} {8.75*PER+TR} 0 {9.75*PER} 0
++ {9.75*PER+TR} {SUPPLY} {10.75*PER} {SUPPLY} {10.75*PER+TR} 0 {11.75*PER} 0 {11.75*PER+TR}
++ {SUPPLY} {12.75*PER} {SUPPLY} {12.75*PER+TR} 0)
+Va3  a3  gnd PWL(0 0 {1.75*PER} 0 {1.75*PER+TR} {SUPPLY} {2.75*PER} {SUPPLY} {2.75*PER+TR} 0
++ {3.75*PER} 0 {3.75*PER+TR} {SUPPLY} {7.75*PER} {SUPPLY} {7.75*PER+TR} 0 {8.75*PER} 0
++ {8.75*PER+TR} {SUPPLY} {10.75*PER} {SUPPLY} {10.75*PER+TR} 0 {11.75*PER} 0 {11.75*PER+TR}
++ {SUPPLY} {12.75*PER} {SUPPLY} {12.75*PER+TR} 0)
+Va4  a4  gnd PWL(0 0 {1.75*PER} 0 {1.75*PER+TR} {SUPPLY} {2.75*PER} {SUPPLY} {2.75*PER+TR} 0
++ {3.75*PER} 0 {3.75*PER+TR} {SUPPLY} {8.75*PER} {SUPPLY} {8.75*PER+TR} 0 {10.75*PER} 0
++ {10.75*PER+TR} {SUPPLY} {11.75*PER} {SUPPLY} {11.75*PER+TR} 0 {12.75*PER} 0 {12.75*PER+TR}
++ {SUPPLY} {13.75*PER} {SUPPLY} {13.75*PER+TR} 0)
+Vb1  b1  gnd PWL(0 0 {1.75*PER} 0 {1.75*PER+TR} {SUPPLY} {2.75*PER} {SUPPLY} {2.75*PER+TR} 0
++ {3.75*PER} 0 {3.75*PER+TR} {SUPPLY} {4.75*PER} {SUPPLY} {4.75*PER+TR} 0 {5.75*PER} 0
++ {5.75*PER+TR} {SUPPLY} {6.75*PER} {SUPPLY} {6.75*PER+TR} 0 {7.75*PER} 0 {7.75*PER+TR}
++ {SUPPLY} {10.75*PER} {SUPPLY} {10.75*PER+TR} 0 {11.75*PER} 0 {11.75*PER+TR} {SUPPLY})
+Vb2  b2  gnd PWL(0 0 {3.75*PER} 0 {3.75*PER+TR} {SUPPLY} {4.75*PER} {SUPPLY} {4.75*PER+TR} 0
++ {5.75*PER} 0 {5.75*PER+TR} {SUPPLY} {6.75*PER} {SUPPLY} {6.75*PER+TR} 0 {11.75*PER} 0
++ {11.75*PER+TR} {SUPPLY})
+Vb3  b3  gnd PWL(0 0 {3.75*PER} 0 {3.75*PER+TR} {SUPPLY} {4.75*PER} {SUPPLY} {4.75*PER+TR} 0
++ {5.75*PER} 0 {5.75*PER+TR} {SUPPLY} {6.75*PER} {SUPPLY} {6.75*PER+TR} 0 {7.75*PER} 0
++ {7.75*PER+TR} {SUPPLY} {9.75*PER} {SUPPLY} {9.75*PER+TR} 0 {12.75*PER} 0 {12.75*PER+TR}
++ {SUPPLY})
+Vb4  b4  gnd PWL(0 0 {3.75*PER} 0 {3.75*PER+TR} {SUPPLY} {4.75*PER} {SUPPLY} {4.75*PER+TR} 0
++ {5.75*PER} 0 {5.75*PER+TR} {SUPPLY} {6.75*PER} {SUPPLY} {6.75*PER+TR} 0 {10.75*PER} 0
++ {10.75*PER+TR} {SUPPLY} {11.75*PER} {SUPPLY} {11.75*PER+TR} 0 {13.75*PER} 0 {13.75*PER+TR}
++ {SUPPLY})
+
+*------------------ dff
+.subckt dff d clk q x3
+*no.   drain   gate    source   body  type  dimensions
+*first stage
+Ma1      k       d       vdd      vdd   CMOSP   W={1.5*WP_INT} L={2*LAMBDA}
++ AS={5*1.5*WP_INT*LAMBDA} PS={10*LAMBDA+3*WP_INT} AD={1.5*1.5*WP_INT*LAMBDA} PD={3*LAMBDA+1.5*WP_INT}
+
+Macl     x1      clk     k        vdd   CMOSP   W={1.5*WP_INT} L={2*LAMBDA}
++ AS={1.5*1.5*WP_INT*LAMBDA} PS={3*LAMBDA+1.5*WP_INT} AD={5*1.5*WP_INT*LAMBDA} PD={10*LAMBDA+3*WP_INT}
+
+Ma2      x1      d       gnd      gnd   CMOSN   W={WN_INT}     L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+
+*second stage, precharged when clk is low
+Mbcl1    x2      clk     vdd      vdd   CMOSP   W={WN_INT}     L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+
+Mb1      x2      x1      i        gnd   CMOSN   W={1.5*WN_INT} L={2*LAMBDA}
++ AS={1.5*1.5*WN_INT*LAMBDA} PS={3*LAMBDA+1.5*WN_INT} AD={5*1.5*WN_INT*LAMBDA} PD={10*LAMBDA+3*WN_INT}
+
+Mbcl2    i       clk     gnd      gnd   CMOSN   W={1.5*WN_INT} L={2*LAMBDA}
++ AS={5*1.5*WN_INT*LAMBDA} PS={10*LAMBDA+3*WN_INT} AD={1.5*1.5*WN_INT*LAMBDA} PD={3*LAMBDA+1.5*WN_INT}
+
+*third stage, x3 is q'
+Mc1      x3      x2      vdd      vdd   CMOSP   W={1.5*WP_INT} L={2*LAMBDA}
++ AS={5*1.5*WP_INT*LAMBDA} PS={10*LAMBDA+3*WP_INT} AD={5*1.5*WP_INT*LAMBDA} PD={10*LAMBDA+3*WP_INT}
+
+Mcclk    x3      clk     j        gnd   CMOSN   W={2*WN_INT}   L={2*LAMBDA}
++ AS={1.5*2*WN_INT*LAMBDA} PS={3*LAMBDA+2*WN_INT} AD={5*2*WN_INT*LAMBDA} PD={10*LAMBDA+4*WN_INT}
+
+Mc2      j       x2      gnd      gnd   CMOSN   W={2*WN_INT}   L={2*LAMBDA}
++ AS={5*2*WN_INT*LAMBDA} PS={10*LAMBDA+4*WN_INT} AD={1.5*2*WN_INT*LAMBDA} PD={3*LAMBDA+2*WN_INT}
+
+*inverter for q
+Mpinv    q       x3      vdd      vdd   CMOSP   W={1*WP_INT} L={2*LAMBDA}
++ AS={5*1*WP_INT*LAMBDA} PS={10*LAMBDA+3*WP_INT} AD={5*1*WP_INT*LAMBDA} PD={10*LAMBDA+3*WP_INT}
+
+Mninv    q       x3      gnd      gnd   CMOSN   W={1*WN_INT} L={2*LAMBDA}
++ AS={5*1*WN_INT*LAMBDA} PS={10*LAMBDA+3*WN_INT} AD={5*1*WN_INT*LAMBDA} PD={10*LAMBDA+3*WN_INT}
+.ends dff
+
+*------------------ pgd for one bit, inputs are q' of the input dffs
+.subckt pgd xn1 yn1 p1 np1 ng1 d1
+*no.   drain   gate    source   body  type  dimensions
+*obtaining q and q' at same time
+*-------------------------- signle inverter to get q
+Mpinvx    x1       xn1     vdd      vdd   CMOSP   W={1.5*WP_INT} L={2*LAMBDA}
++ AS={5*1.5*WP_INT*LAMBDA} PS={10*LAMBDA+3*WP_INT} AD={5*1.5*WP_INT*LAMBDA} PD={10*LAMBDA+3*WP_INT}
+Mninvx    x1       xn1     gnd      gnd   CMOSN   W={1.5*WN_INT} L={2*LAMBDA}
++ AS={5*1.5*WN_INT*LAMBDA} PS={10*LAMBDA+3*WN_INT} AD={5*1.5*WN_INT*LAMBDA} PD={10*LAMBDA+3*WN_INT}
+
+Mpinvy    y1       yn1     vdd      vdd   CMOSP   W={1.5*WP_INT} L={2*LAMBDA}
++ AS={5*1.5*WP_INT*LAMBDA} PS={10*LAMBDA+3*WP_INT} AD={5*1.5*WP_INT*LAMBDA} PD={10*LAMBDA+3*WP_INT}
+Mninvy    y1       yn1     gnd      gnd   CMOSN   W={1.5*WN_INT} L={2*LAMBDA}
++ AS={5*1.5*WN_INT*LAMBDA} PS={10*LAMBDA+3*WN_INT} AD={5*1.5*WN_INT*LAMBDA} PD={10*LAMBDA+3*WN_INT}
+
+* always on to  get q'
+Mptgx     nx1      gnd     xn1      vdd   CMOSP   W={1.0*WP_INT} L={2*LAMBDA}
++ AS={5*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+Mntgx     nx1      vdd     xn1      gnd   CMOSN   W={1.0*WN_INT} L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+
+Mptgy     ny1      gnd     yn1      vdd   CMOSP   W={1.0*WP_INT} L={2*LAMBDA}
++ AS={5*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+Mntgy     ny1      vdd     yn1      gnd   CMOSN   W={1.0*WN_INT} L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+
+
+*now i have signals x1,nx1,y1,ny1 to use for ptl 
+*propogate x1 xor y1
+*ip1 is the xnor, inverter gives p1
+Mnpro1i   y1       x1      ip1      gnd   CMOSN   W={1*WP_INT} L={2*LAMBDA}
++ AS={5*1*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*1*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+Mnpro1ii  ny1      nx1     ip1      gnd   CMOSN   W={1*WP_INT} L={2*LAMBDA}
++ AS={5*1*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*1*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+
+Mppro1inv p1       ip1     vdd      vdd   CMOSP   W={0.5*WP_INT} L={2*LAMBDA}
++ AS={5*0.5*WP_INT*LAMBDA} PS={10*LAMBDA+1*WP_INT} AD={5*0.5*WP_INT*LAMBDA} PD={10*LAMBDA+1*WP_INT}
+Mnpro1inv p1       ip1     gnd      gnd   CMOSN   W={1*WN_INT} L={2*LAMBDA}
++ AS={5*1*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*1*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+
+*same thing for np1
+Mnpb1i    ny1      x1      inp1     gnd   CMOSN   W={1*WP_INT} L={2*LAMBDA}
++ AS={5*1*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*1*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+Mnpb1ii   y1       nx1     inp1     gnd   CMOSN   W={1*WP_INT} L={2*LAMBDA}
++ AS={5*1*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*1*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+
+Mpnp1inv  np1      inp1    vdd      vdd   CMOSP   W={0.5*WP_INT} L={2*LAMBDA}
++ AS={5*0.5*WP_INT*LAMBDA} PS={10*LAMBDA+1*WP_INT} AD={5*0.5*WP_INT*LAMBDA} PD={10*LAMBDA+1*WP_INT}
+Mnnp1inv  np1      inp1    gnd      gnd   CMOSN   W={1*WN_INT} L={2*LAMBDA}
++ AS={5*1*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*1*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+
+
+*generate x1 and y1 as we need only gi' we generate (x.y)' instead 
+
+Mngen1i   x1       y1      ig1      gnd   CMOSN   W={1*WP_INT} L={2*LAMBDA}
++ AS={5*1*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*1*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+Mngen1ii  gnd      ny1     ig1      gnd   CMOSN   W={1*WP_INT} L={2*LAMBDA}
++ AS={5*1*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*1*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+
+Mpgen1inv ng1      ig1     vdd      vdd   CMOSP   W={0.5*WP_INT} L={2*LAMBDA}
++ AS={5*0.5*WP_INT*LAMBDA} PS={10*LAMBDA+1*WP_INT} AD={5*0.5*WP_INT*LAMBDA} PD={10*LAMBDA+1*WP_INT}
+Mngen1inv ng1      ig1     gnd      gnd   CMOSN   W={1*WN_INT} L={2*LAMBDA}
++ AS={5*1*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*1*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+
+
+*delete and kill x1'.y1'
+
+Mndel1i   vdd      y1      id1      gnd   CMOSN   W={1*WP_INT} L={2*LAMBDA}
++ AS={5*1*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*1*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+Mndel1ii  x1       ny1     id1      gnd   CMOSN   W={1*WP_INT} L={2*LAMBDA}
++ AS={5*1*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*1*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+
+Mpdel1inv d1       id1     vdd      vdd   CMOSP   W={0.5*WP_INT} L={2*LAMBDA}
++ AS={5*0.5*WP_INT*LAMBDA} PS={10*LAMBDA+1*WP_INT} AD={5*0.5*WP_INT*LAMBDA} PD={10*LAMBDA+1*WP_INT}
+Mndel1inv d1       id1     gnd      gnd   CMOSN   W={1*WN_INT} L={2*LAMBDA}
++ AS={5*1*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*1*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+.ends pgd
+
+*------------------ manchester carry chain (exports c1..c4 AND ib1..ib3 for S2..S4)
+.subckt cla cin p1 np1 ng1 d1 p2 np2 ng2 d2 p3 np3 ng3 d3 p4 np4 ng4 d4 c1 c2 c3 c4 ib1 ib2 ib3
+*stage 1
+Mpp1    ic1     np1     cin      vdd   CMOSP  W={1.5*WP_INT} L={2*LAMBDA}
++ AS={5*1.5*WP_INT*LAMBDA} PS={10*LAMBDA+3*WP_INT} AD={2.5*1.5*WP_INT*LAMBDA} PD={5*LAMBDA+1.5*WP_INT}
+Mnp1    cin     p1      ic1      gnd   CMOSN  W={1.5*WN_INT} L={2*LAMBDA}
++ AS={2.5*1.5*WN_INT*LAMBDA} PS={5*LAMBDA+1.5*WN_INT} AD={5*1.5*WN_INT*LAMBDA} PD={10*LAMBDA+3*WN_INT}
+Mpg1    ic1     ng1     vdd      vdd   CMOSP  W={1.0*WP_INT} L={2*LAMBDA}
++ AS={5*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={2.5*WP_INT*LAMBDA} PD={5*LAMBDA+WP_INT}
+Mnk1    ic1     d1      gnd      gnd   CMOSN  W={1.0*WN_INT} L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={2.5*WN_INT*LAMBDA} PD={5*LAMBDA+WN_INT}
+
+*buffer for c1 (exports ib1 and c1)
+Mpa1    ib1     ic1     vdd      vdd   CMOSP  W={0.5*WP_INT} L={2*LAMBDA}
++ AS={5*0.5*WP_INT*LAMBDA} PS={10*LAMBDA+1*WP_INT} AD={5*0.5*WP_INT*LAMBDA} PD={10*LAMBDA+1*WP_INT}
+Mna1    ib1     ic1     gnd      gnd   CMOSN  W={1.0*WN_INT} L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+Mpb1    c1      ib1     vdd      vdd   CMOSP  W={1.25*WP_INT} L={2*LAMBDA}
++ AS={5*1.25*WP_INT*LAMBDA} PS={10*LAMBDA+2.5*WP_INT} AD={5*1.25*WP_INT*LAMBDA} PD={10*LAMBDA+2.5*WP_INT}
+Mnb1    c1      ib1     gnd      gnd   CMOSN  W={1.25*WN_INT} L={2*LAMBDA}
++ AS={5*1.25*WN_INT*LAMBDA} PS={10*LAMBDA+2.5*WN_INT} AD={5*1.25*WN_INT*LAMBDA} PD={10*LAMBDA+2.5*WN_INT}
+
+*stage 2
+Mpp2    ic2     np2     ic1      vdd   CMOSP  W={1.5*WP_INT} L={2*LAMBDA}
++ AS={2.5*1.5*WP_INT*LAMBDA} PS={5*LAMBDA+1.5*WP_INT} AD={2.5*1.5*WP_INT*LAMBDA} PD={5*LAMBDA+1.5*WP_INT}
+Mnp2    ic1     p2      ic2      gnd   CMOSN  W={1.5*WN_INT} L={2*LAMBDA}
++ AS={2.5*1.5*WN_INT*LAMBDA} PS={5*LAMBDA+1.5*WN_INT} AD={2.5*1.5*WN_INT*LAMBDA} PD={5*LAMBDA+1.5*WN_INT}
+Mpg2    ic2     ng2     vdd      vdd   CMOSP  W={1.0*WP_INT} L={2*LAMBDA}
++ AS={5*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={2.5*WP_INT*LAMBDA} PD={5*LAMBDA+WP_INT}
+Mnk2    ic2     d2      gnd      gnd   CMOSN  W={1.0*WN_INT} L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={2.5*WN_INT*LAMBDA} PD={5*LAMBDA+WN_INT}
+
+*buffer for c2 (exports ib2 and c2)
+Mpa2    ib2     ic2     vdd      vdd   CMOSP  W={0.5*WP_INT} L={2*LAMBDA}
++ AS={5*0.5*WP_INT*LAMBDA} PS={10*LAMBDA+1*WP_INT} AD={5*0.5*WP_INT*LAMBDA} PD={10*LAMBDA+1*WP_INT}
+Mna2    ib2     ic2     gnd      gnd   CMOSN  W={1.0*WN_INT} L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+Mpb2    c2      ib2     vdd      vdd   CMOSP  W={1.25*WP_INT} L={2*LAMBDA}
++ AS={5*1.25*WP_INT*LAMBDA} PS={10*LAMBDA+2.5*WP_INT} AD={5*1.25*WP_INT*LAMBDA} PD={10*LAMBDA+2.5*WP_INT}
+Mnb2    c2      ib2     gnd      gnd   CMOSN  W={1.25*WN_INT} L={2*LAMBDA}
++ AS={5*1.25*WN_INT*LAMBDA} PS={10*LAMBDA+2.5*WN_INT} AD={5*1.25*WN_INT*LAMBDA} PD={10*LAMBDA+2.5*WN_INT}
+
+*stage 3
+Mpp3    ic3     np3     ic2      vdd   CMOSP  W={1.5*WP_INT} L={2*LAMBDA}
++ AS={2.5*1.5*WP_INT*LAMBDA} PS={5*LAMBDA+1.5*WP_INT} AD={2.5*1.5*WP_INT*LAMBDA} PD={5*LAMBDA+1.5*WP_INT}
+Mnp3    ic2     p3      ic3      gnd   CMOSN  W={1.5*WN_INT} L={2*LAMBDA}
++ AS={2.5*1.5*WN_INT*LAMBDA} PS={5*LAMBDA+1.5*WN_INT} AD={2.5*1.5*WN_INT*LAMBDA} PD={5*LAMBDA+1.5*WN_INT}
+Mpg3    ic3     ng3     vdd      vdd   CMOSP  W={1.0*WP_INT} L={2*LAMBDA}
++ AS={5*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={2.5*WP_INT*LAMBDA} PD={5*LAMBDA+WP_INT}
+Mnk3    ic3     d3      gnd      gnd   CMOSN  W={1.0*WN_INT} L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={2.5*WN_INT*LAMBDA} PD={5*LAMBDA+WN_INT}
+
+*buffer for c3 (exports ib3 and c3)
+Mpa3    ib3     ic3     vdd      vdd   CMOSP  W={0.5*WP_INT} L={2*LAMBDA}
++ AS={5*0.5*WP_INT*LAMBDA} PS={10*LAMBDA+1*WP_INT} AD={5*0.5*WP_INT*LAMBDA} PD={10*LAMBDA+1*WP_INT}
+Mna3    ib3     ic3     gnd      gnd   CMOSN  W={1.0*WN_INT} L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+Mpb3    c3      ib3     vdd      vdd   CMOSP  W={1.25*WP_INT} L={2*LAMBDA}
++ AS={5*1.25*WP_INT*LAMBDA} PS={10*LAMBDA+2.5*WP_INT} AD={5*1.25*WP_INT*LAMBDA} PD={10*LAMBDA+2.5*WP_INT}
+Mnb3    c3      ib3     gnd      gnd   CMOSN  W={1.25*WN_INT} L={2*LAMBDA}
++ AS={5*1.25*WN_INT*LAMBDA} PS={10*LAMBDA+2.5*WN_INT} AD={5*1.25*WN_INT*LAMBDA} PD={10*LAMBDA+2.5*WN_INT}
+
+*stage 4
+Mpp4    ic4     np4     ic3      vdd   CMOSP  W={1.5*WP_INT} L={2*LAMBDA}
++ AS={2.5*1.5*WP_INT*LAMBDA} PS={5*LAMBDA+1.5*WP_INT} AD={2.5*1.5*WP_INT*LAMBDA} PD={5*LAMBDA+1.5*WP_INT}
+Mnp4    ic3     p4      ic4      gnd   CMOSN  W={1.5*WN_INT} L={2*LAMBDA}
++ AS={2.5*1.5*WN_INT*LAMBDA} PS={5*LAMBDA+1.5*WN_INT} AD={2.5*1.5*WN_INT*LAMBDA} PD={5*LAMBDA+1.5*WN_INT}
+Mpg4    ic4     ng4     vdd      vdd   CMOSP  W={1.0*WP_INT} L={2*LAMBDA}
++ AS={5*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={2.5*WP_INT*LAMBDA} PD={5*LAMBDA+WP_INT}
+Mnk4    ic4     d4      gnd      gnd   CMOSN  W={1.0*WN_INT} L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={2.5*WN_INT*LAMBDA} PD={5*LAMBDA+WN_INT}
+
+*buffer for c4
+Mpa4    ib4     ic4     vdd      vdd   CMOSP  W={0.5*WP_INT} L={2*LAMBDA}
++ AS={5*0.5*WP_INT*LAMBDA} PS={10*LAMBDA+1*WP_INT} AD={5*0.5*WP_INT*LAMBDA} PD={10*LAMBDA+1*WP_INT}
+Mna4    ib4     ic4     gnd      gnd   CMOSN  W={1.0*WN_INT} L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+Mpb4    c4      ib4     vdd      vdd   CMOSP  W={1.25*WP_INT} L={2*LAMBDA}
++ AS={5*1.25*WP_INT*LAMBDA} PS={10*LAMBDA+2.5*WP_INT} AD={5*1.25*WP_INT*LAMBDA} PD={10*LAMBDA+2.5*WP_INT}
+Mnb4    c4      ib4     gnd      gnd   CMOSN  W={1.25*WN_INT} L={2*LAMBDA}
++ AS={5*1.25*WN_INT*LAMBDA} PS={10*LAMBDA+2.5*WN_INT} AD={5*1.25*WN_INT*LAMBDA} PD={10*LAMBDA+2.5*WN_INT}
+.ends cla
+
+*------------------ sumin for Bit 1 (8 transistors: includes cin -> cbin & ncin)
+.subckt sumin cin p1 np1 s1
+*c to stay c 
+Mptcin     cbin      gnd     cin      vdd   CMOSP   W={1.0*WP_INT} L={2*LAMBDA}
++ AS={5*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+Mntcin     cbin      vdd     cin      gnd   CMOSN   W={1.0*WN_INT} L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+
+*c to c'
+Mpinvcin    ncin       cin     vdd      vdd   CMOSP   W={1.5*WP_INT} L={2*LAMBDA}
++ AS={5*1.5*WP_INT*LAMBDA} PS={10*LAMBDA+3*WP_INT} AD={5*1.5*WP_INT*LAMBDA} PD={10*LAMBDA+3*WP_INT}
+Mninvcin    ncin       cin     gnd      gnd   CMOSN   W={1.5*WN_INT} L={2*LAMBDA}
++ AS={5*1.5*WN_INT*LAMBDA} PS={10*LAMBDA+3*WN_INT} AD={5*1.5*WN_INT*LAMBDA} PD={10*LAMBDA+3*WN_INT}
+
+*PTL
+Mns1i   p1       cbin     is1      gnd   CMOSN   W={1*WP_INT} L={2*LAMBDA}
++ AS={5*1*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*1*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+Mns1ii  np1      ncin     is1      gnd   CMOSN   W={1*WP_INT} L={2*LAMBDA}
++ AS={5*1*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*1*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+
+Mps1inv s1       is1     vdd      vdd   CMOSP   W={0.5*WP_INT} L={2*LAMBDA}
++ AS={5*0.5*WP_INT*LAMBDA} PS={10*LAMBDA+1*WP_INT} AD={5*0.5*WP_INT*LAMBDA} PD={10*LAMBDA+1*WP_INT}
+Mns1inv s1       is1     gnd      gnd   CMOSN   W={1*WN_INT} L={2*LAMBDA}
++ AS={5*1*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*1*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+.ends sumin
+
+*------------------ sum for Bits 2..4 (4 transistors: uses c1..c3 and ib1..ib3 from CLA)
+.subckt sum c1 ib1 p2 np2 s2
+*PTL
+Mns2i   p2       c1      is2      gnd   CMOSN   W={1*WP_INT} L={2*LAMBDA}
++ AS={5*1*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*1*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+Mns2ii  np2      ib1     is2      gnd   CMOSN   W={1*WP_INT} L={2*LAMBDA}
++ AS={5*1*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*1*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+
+Mps2inv s2       is2     vdd      vdd   CMOSP   W={0.5*WP_INT} L={2*LAMBDA}
++ AS={5*0.5*WP_INT*LAMBDA} PS={10*LAMBDA+1*WP_INT} AD={5*0.5*WP_INT*LAMBDA} PD={10*LAMBDA+1*WP_INT}
+Mns2inv s2       is2     gnd      gnd   CMOSN   W={1*WN_INT} L={2*LAMBDA}
++ AS={5*1*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*1*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+.ends sum
+
+*------------------ load inverter 20/10 on every output
+.subckt invload in
+Mpl    out     in      vdd      vdd   CMOSP   W={20*LAMBDA} L={2*LAMBDA}
++ AS={5*20*LAMBDA*LAMBDA} PS={10*LAMBDA+40*LAMBDA} AD={5*20*LAMBDA*LAMBDA} PD={10*LAMBDA+40*LAMBDA}
+Mnl    out     in      gnd      gnd   CMOSN   W={10*LAMBDA} L={2*LAMBDA}
++ AS={5*10*LAMBDA*LAMBDA} PS={10*LAMBDA+20*LAMBDA} AD={5*10*LAMBDA*LAMBDA} PD={10*LAMBDA+20*LAMBDA}
+.ends invload
+
+*input registers
+Xda1  a1  clk  qa1  an1  dff
+Xda2  a2  clk  qa2  an2  dff
+Xda3  a3  clk  qa3  an3  dff
+Xda4  a4  clk  qa4  an4  dff
+Xdb1  b1  clk  qb1  bn1  dff
+Xdb2  b2  clk  qb2  bn2  dff
+Xdb3  b3  clk  qb3  bn3  dff
+Xdb4  b4  clk  qb4  bn4  dff
+
+*adder (S1 uses 8T sumin; S2..S4 use 4T sum with c1..c3 and ib1..ib3)
+Xpg1  an1 bn1 p1 np1 ng1 d1  pgd
+Xpg2  an2 bn2 p2 np2 ng2 d2  pgd
+Xpg3  an3 bn3 p3 np3 ng3 d3  pgd
+Xpg4  an4 bn4 p4 np4 ng4 d4  pgd
+Xcla  cin p1 np1 ng1 d1 p2 np2 ng2 d2 p3 np3 ng3 d3 p4 np4 ng4 d4 c1 c2 c3 c4 ib1 ib2 ib3  cla
+Xsm1  cin p1 np1 s1       sumin
+Xsm2  c1  ib1 p2 np2 s2   sum
+Xsm3  c2  ib2 p3 np3 s3   sum
+Xsm4  c3  ib3 p4 np4 s4   sum
+
+*output registers
+Xds1  s1  clk  sum1  ns1  dff
+Xds2  s2  clk  sum2  ns2  dff
+Xds3  s3  clk  sum3  ns3  dff
+Xds4  s4  clk  sum4  ns4  dff
+Xdc   c4  clk  cout  ncout  dff
+Xl1   sum1  invload
+Xl2   sum2  invload
+Xl3   sum3  invload
+Xl4   sum4  invload
+Xl5   cout  invload
+
+*expected sumin, the numbers read back from the pins, and the error while clk is low
+Vexp exp gnd PWL(0 0 {3.25*PER} 0 {3.25*PER+TR} 16 {4.25*PER} 16 {4.25*PER+TR} 0 {5.25*PER} 0
++ {5.25*PER+TR} 30 {6.25*PER} 30 {6.25*PER+TR} 15 {7.25*PER} 15 {7.25*PER+TR} 30 {8.25*PER} 30
++ {8.25*PER+TR} 14 {9.25*PER} 14 {9.25*PER+TR} 15 {10.25*PER} 15 {10.25*PER+TR} 10 {11.25*PER}
++ 10 {11.25*PER+TR} 8 {12.25*PER} 8 {12.25*PER+TR} 16 {13.25*PER} 16 {13.25*PER+TR} 9
++ {14.25*PER} 9 {14.25*PER+TR} 16 {15.25*PER} 16 {15.25*PER+TR} 15 {16.25*PER} 15
++ {16.25*PER+TR} 16)
+Bgot got gnd V=(v(sum1)+2*v(sum2)+4*v(sum3)+8*v(sum4)+16*v(cout))/SUPPLY
+Bain ain gnd V=(v(a1)+2*v(a2)+4*v(a3)+8*v(a4))/SUPPLY
+Bbin bin gnd V=(v(b1)+2*v(b2)+4*v(b3)+8*v(b4))/SUPPLY
+Berr err gnd V=(1-v(clk)/SUPPLY)*abs(v(got)-v(exp))
+*period in ns, read back in the control block
+Vper per gnd {PER*1e9}
+
+.option noinit
+.tran 1p {17*PER}
+
+.control
+  set color2=blue
+  set color3=red
+  run
+  let p = v(per)[0]*1e-9
+
+  *a and b are read at edge n, the registered sumin just before edge n+2
+  let va = vector(16)
+  let vb = vector(16)
+  let ve = vector(16)
+  let vg = vector(16)
+  foreach n 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+    let ta = $n*p
+    let ts = ($n+1.9)*p
+    meas tran ma FIND v(ain) AT=$&ta
+    meas tran mb FIND v(bin) AT=$&ta
+    meas tran me FIND v(exp) AT=$&ts
+    meas tran mg FIND v(got) AT=$&ts
+    let va[$n] = floor(ma+0.5)
+    let vb[$n] = floor(mb+0.5)
+    let ve[$n] = floor(me+0.5)
+    let vg[$n] = floor(mg+0.5)
+  end
+  let t0 = 3.4*p
+  let t1 = 16.9*p
+  meas tran errmax MAX v(err) from=$&t0 to=$&t1
+
+  *worst case is 0+0 -> 15+1 at edge 2, the carry made in bit 1 ripples up to s4
+  let te = 2*p
+  meas tran t_reg TRIG v(clk) VAL=0.9 RISE=2 TARG v(an1) VAL=0.9 FALL=1 TD=$&te
+  meas tran t_c4  TRIG v(clk) VAL=0.9 RISE=2 TARG v(c4)  VAL=0.9 RISE=1 TD=$&te
+  meas tran t_s4  TRIG v(clk) VAL=0.9 RISE=2 TARG v(s4)  VAL=0.9 FALL=1 TD=$&te
+  let reg_ps = t_reg*1e12
+  let c4_ps  = t_c4*1e12
+  let s4_ps  = t_s4*1e12
+  let add_ps = (t_s4-t_reg)*1e12
+  set reg_ps = "$&reg_ps"
+  set c4_ps  = "$&c4_ps"
+  set s4_ps  = "$&s4_ps"
+  set add_ps = "$&add_ps"
+
+  echo "================================================================="
+  echo "  4 BIT CLA ADDER : FUNCTIONAL CHECK (8T S1 + 4T S2..S4)"
+  echo "================================================================="
+  echo "  edge   a    b    expected   got"
+  foreach n 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+    let xa = va[$n]
+    let xb = vb[$n]
+    let xe = ve[$n]
+    let xg = vg[$n]
+    echo "   $n     $&xa    $&xb      $&xe       $&xg"
+  end
+  echo "  largest error while clk is low : $&errmax  (below 0.5 means every sumin is right)"
+  echo "================================================================="
+
+ set curplottitle="Manyam-Krithin-2025102109-Q6-registered-outputs"
+ plot v(clk) v(sum1)+2 v(sum2)+4 v(sum3)+6 v(sum4)+8 v(cout)+10
+
+ set curplottitle="Manyam-Krithin-2025102109-Q6-expected-vs-got"
+ plot v(exp) v(got)
+
+  *shrink the clock period until a sumin goes wrong
+  set tmin = 0
+  set pass = 1
+  foreach per 1e-9 0.98e-9 0.96e-9 0.95e-9 0.94e-9 0.92e-9 0.9e-9 0.88e-9 0.86e-9 0.84e-9 0.82e-9 0.8e-9
+    if $pass = 1
+      alterparam PER=$per
+      reset
+      run
+      let p = v(per)[0]*1e-9
+      let t0 = 3.4*p
+      let t1 = 16.9*p
+      let tlast = time[length(time)-1]
+      meas tran errmax MAX v(err) from=$&t0 to=$&t1
+      if ($&errmax < 0.5) & ($&tlast > $&t1)
+        set tmin = $per
+        echo "  period $per : pass"
+      else
+        set pass = 0
+        echo "  period $per : fail"
+      end
+    end
+  end
+
+  let tmin_ps = $tmin*1e12
+  let fmax = 1e-6/$tmin
+  echo "================================================================="
+  echo "  TIMING"
+  echo "================================================================="
+  echo "  clk -> q' of input register     : $reg_ps ps"
+  echo "  clk -> c4 (cout before register): $c4_ps ps"
+  echo "  clk -> s4 (worst case path)     : $s4_ps ps"
+  echo "  adder alone, q' -> s4           : $add_ps ps"
+  echo "-----------------------------------------------------------------"
+  echo "  smallest clock period that works : $&tmin_ps ps"
+  echo "  maximum clock frequency          : $&fmax MHz"
+  echo "================================================================="
+.endc
+.end

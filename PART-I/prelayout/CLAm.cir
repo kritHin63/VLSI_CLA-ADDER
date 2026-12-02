@@ -1,0 +1,250 @@
+CLA block (manchester logic) - Optimised Uniform Pass Gates + Tapered Output Buffers
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param WN_INT={4*LAMBDA}
+.param WP_INT={8*LAMBDA}
+.global gnd vdd
+
+VDD1 vdd gnd {SUPPLY}
+
+*==================================
+* STIMULUS: 12 slots of 5 ns (slot k starts at 5k ns, edges 100 ps)
+* Every bit is ALWAYS exactly one of  P (propagate) / G (generate) / K (kill)
+*   P : p=1 np=0 ng=1 d=0      G : p=0 np=1 ng=0 d=0      K : p=0 np=1 ng=1 d=1
+* so no carry node is ever left floating.
+*
+* slot  Cin  bit1 bit2 bit3 bit4   expected C4C3C2C1
+*  0    0    P    P    P    P      0000
+*  1    1    P    P    P    P      1111   (worst-case rise)
+*  2    0    P    P    P    P      0000   (worst-case fall)
+*  3    0    G    P    P    P      1111   (G at LSB ripples to C4)
+*  4    1    K    P    P    P      0000   (K at LSB blocks Cin)
+*  5    0    P    G    P    P      1110
+*  6    1    P    K    P    P      0001
+*  7    0    P    P    G    P      1100
+*  8    1    P    P    K    P      0011
+*  9    0    P    P    P    G      1000   (single-stage generate)
+* 10    1    P    P    P    K      0111
+* 11    1    G    K    P    G      1001   (mixed)
+*==================================
+
+Vcin cin gnd PWL(0 0 5n 0 5.1n {SUPPLY} 10n {SUPPLY} 10.1n 0 20n 0 20.1n {SUPPLY}
++ 25n {SUPPLY} 25.1n 0 30n 0 30.1n {SUPPLY} 35n {SUPPLY} 35.1n 0 40n 0 40.1n {SUPPLY}
++ 45n {SUPPLY} 45.1n 0 50n 0 50.1n {SUPPLY})
+
+* ---- bit 1 : G in slot 3 and 11, K in slot 4
+Vp1  p1  gnd PWL(0 {SUPPLY} 15n {SUPPLY} 15.1n 0 25n 0 25.1n {SUPPLY} 55n {SUPPLY} 55.1n 0)
+Vnp1 np1 gnd PWL(0 0 15n 0 15.1n {SUPPLY} 25n {SUPPLY} 25.1n 0 55n 0 55.1n {SUPPLY})
+Vng1 ng1 gnd PWL(0 {SUPPLY} 15n {SUPPLY} 15.1n 0 20n 0 20.1n {SUPPLY} 55n {SUPPLY} 55.1n 0)
+Vd1  d1  gnd PWL(0 0 20n 0 20.1n {SUPPLY} 25n {SUPPLY} 25.1n 0)
+
+* ---- bit 2 : G in slot 5, K in slot 6 and 11
+Vp2  p2  gnd PWL(0 {SUPPLY} 25n {SUPPLY} 25.1n 0 35n 0 35.1n {SUPPLY} 55n {SUPPLY} 55.1n 0)
+Vnp2 np2 gnd PWL(0 0 25n 0 25.1n {SUPPLY} 35n {SUPPLY} 35.1n 0 55n 0 55.1n {SUPPLY})
+Vng2 ng2 gnd PWL(0 {SUPPLY} 25n {SUPPLY} 25.1n 0 30n 0 30.1n {SUPPLY})
+Vd2  d2  gnd PWL(0 0 30n 0 30.1n {SUPPLY} 35n {SUPPLY} 35.1n 0 55n 0 55.1n {SUPPLY})
+
+* ---- bit 3 : G in slot 7, K in slot 8
+Vp3  p3  gnd PWL(0 {SUPPLY} 35n {SUPPLY} 35.1n 0 45n 0 45.1n {SUPPLY})
+Vnp3 np3 gnd PWL(0 0 35n 0 35.1n {SUPPLY} 45n {SUPPLY} 45.1n 0)
+Vng3 ng3 gnd PWL(0 {SUPPLY} 35n {SUPPLY} 35.1n 0 40n 0 40.1n {SUPPLY})
+Vd3  d3  gnd PWL(0 0 40n 0 40.1n {SUPPLY} 45n {SUPPLY} 45.1n 0)
+
+* ---- bit 4 : G in slot 9 and 11, K in slot 10
+Vp4  p4  gnd PWL(0 {SUPPLY} 45n {SUPPLY} 45.1n 0)
+Vnp4 np4 gnd PWL(0 0 45n 0 45.1n {SUPPLY})
+Vng4 ng4 gnd PWL(0 {SUPPLY} 45n {SUPPLY} 45.1n 0 50n 0 50.1n {SUPPLY} 55n {SUPPLY} 55.1n 0)
+Vd4  d4  gnd PWL(0 0 50n 0 50.1n {SUPPLY} 55n {SUPPLY} 55.1n 0)
+
+* External 2fF loads driven by the per-stage output buffers
+Clin cin gnd 2f
+Cl1  c1  gnd 2f
+Cl2  c2  gnd 2f
+Cl3  c3  gnd 2f
+Cl4  c4  gnd 2f
+
+*=====================================================================
+* DEVICES: Uniform Pass Gates (1.5x) + Tapered Per-Stage Buffers
+* - First stage inverter (Mpa/Mna) uses 0.5*WP_INT (4*LAMBDA) and 1.0*WN_INT
+*   to minimize gate load on internal carry chain nodes ic1..ic4.
+* - Second stage inverter (Mpb/Mnb) uses 1.25x to drive Cl1..Cl4 fast.
+*=====================================================================
+* --- Stage 1 ---
+Mpp1    ic1     np1     cin      vdd   CMOSP  W={1.5*WP_INT} L={2*LAMBDA}
++ AS={5*1.5*WP_INT*LAMBDA} PS={10*LAMBDA+3*WP_INT} AD={2.5*1.5*WP_INT*LAMBDA} PD={5*LAMBDA+1.5*WP_INT}
+Mnp1    cin     p1      ic1      gnd   CMOSN  W={1.5*WN_INT} L={2*LAMBDA}
++ AS={2.5*1.5*WN_INT*LAMBDA} PS={5*LAMBDA+1.5*WN_INT} AD={5*1.5*WN_INT*LAMBDA} PD={10*LAMBDA+3*WN_INT}
+Mpg1    ic1     ng1     vdd      vdd   CMOSP  W={1.0*WP_INT} L={2*LAMBDA}
++ AS={5*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={2.5*WP_INT*LAMBDA} PD={5*LAMBDA+WP_INT}
+Mnk1    ic1     d1      gnd      gnd   CMOSN  W={1.0*WN_INT} L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={2.5*WN_INT*LAMBDA} PD={5*LAMBDA+WN_INT}
+
+* Output Buffer 1 : low-load sensing inverter ic1 -> ib1, strong driver ib1 -> c1
+Mpa1    ib1     ic1     vdd      vdd   CMOSP  W={0.5*WP_INT} L={2*LAMBDA}
++ AS={5*0.5*WP_INT*LAMBDA} PS={10*LAMBDA+1*WP_INT} AD={5*0.5*WP_INT*LAMBDA} PD={10*LAMBDA+1*WP_INT}
+Mna1    ib1     ic1     gnd      gnd   CMOSN  W={1.0*WN_INT} L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+Mpb1    c1      ib1     vdd      vdd   CMOSP  W={1.25*WP_INT} L={2*LAMBDA}
++ AS={5*1.25*WP_INT*LAMBDA} PS={10*LAMBDA+2.5*WP_INT} AD={5*1.25*WP_INT*LAMBDA} PD={10*LAMBDA+2.5*WP_INT}
+Mnb1    c1      ib1     gnd      gnd   CMOSN  W={1.25*WN_INT} L={2*LAMBDA}
++ AS={5*1.25*WN_INT*LAMBDA} PS={10*LAMBDA+2.5*WN_INT} AD={5*1.25*WN_INT*LAMBDA} PD={10*LAMBDA+2.5*WN_INT}
+
+* --- Stage 2 ---
+Mpp2    ic2     np2     ic1      vdd   CMOSP  W={1.5*WP_INT} L={2*LAMBDA}
++ AS={2.5*1.5*WP_INT*LAMBDA} PS={5*LAMBDA+1.5*WP_INT} AD={2.5*1.5*WP_INT*LAMBDA} PD={5*LAMBDA+1.5*WP_INT}
+Mnp2    ic1     p2      ic2      gnd   CMOSN  W={1.5*WN_INT} L={2*LAMBDA}
++ AS={2.5*1.5*WN_INT*LAMBDA} PS={5*LAMBDA+1.5*WN_INT} AD={2.5*1.5*WN_INT*LAMBDA} PD={5*LAMBDA+1.5*WN_INT}
+Mpg2    ic2     ng2     vdd      vdd   CMOSP  W={1.0*WP_INT} L={2*LAMBDA}
++ AS={5*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={2.5*WP_INT*LAMBDA} PD={5*LAMBDA+WP_INT}
+Mnk2    ic2     d2      gnd      gnd   CMOSN  W={1.0*WN_INT} L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={2.5*WN_INT*LAMBDA} PD={5*LAMBDA+WN_INT}
+
+* Output Buffer 2
+Mpa2    ib2     ic2     vdd      vdd   CMOSP  W={0.5*WP_INT} L={2*LAMBDA}
++ AS={5*0.5*WP_INT*LAMBDA} PS={10*LAMBDA+1*WP_INT} AD={5*0.5*WP_INT*LAMBDA} PD={10*LAMBDA+1*WP_INT}
+Mna2    ib2     ic2     gnd      gnd   CMOSN  W={1.0*WN_INT} L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+Mpb2    c2      ib2     vdd      vdd   CMOSP  W={1.25*WP_INT} L={2*LAMBDA}
++ AS={5*1.25*WP_INT*LAMBDA} PS={10*LAMBDA+2.5*WP_INT} AD={5*1.25*WP_INT*LAMBDA} PD={10*LAMBDA+2.5*WP_INT}
+Mnb2    c2      ib2     gnd      gnd   CMOSN  W={1.25*WN_INT} L={2*LAMBDA}
++ AS={5*1.25*WN_INT*LAMBDA} PS={10*LAMBDA+2.5*WN_INT} AD={5*1.25*WN_INT*LAMBDA} PD={10*LAMBDA+2.5*WN_INT}
+
+* --- Stage 3 ---
+Mpp3    ic3     np3     ic2      vdd   CMOSP  W={1.5*WP_INT} L={2*LAMBDA}
++ AS={2.5*1.5*WP_INT*LAMBDA} PS={5*LAMBDA+1.5*WP_INT} AD={2.5*1.5*WP_INT*LAMBDA} PD={5*LAMBDA+1.5*WP_INT}
+Mnp3    ic2     p3      ic3      gnd   CMOSN  W={1.5*WN_INT} L={2*LAMBDA}
++ AS={2.5*1.5*WN_INT*LAMBDA} PS={5*LAMBDA+1.5*WN_INT} AD={2.5*1.5*WN_INT*LAMBDA} PD={5*LAMBDA+1.5*WN_INT}
+Mpg3    ic3     ng3     vdd      vdd   CMOSP  W={1.0*WP_INT} L={2*LAMBDA}
++ AS={5*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={2.5*WP_INT*LAMBDA} PD={5*LAMBDA+WP_INT}
+Mnk3    ic3     d3      gnd      gnd   CMOSN  W={1.0*WN_INT} L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={2.5*WN_INT*LAMBDA} PD={5*LAMBDA+WN_INT}
+
+* Output Buffer 3
+Mpa3    ib3     ic3     vdd      vdd   CMOSP  W={0.5*WP_INT} L={2*LAMBDA}
++ AS={5*0.5*WP_INT*LAMBDA} PS={10*LAMBDA+1*WP_INT} AD={5*0.5*WP_INT*LAMBDA} PD={10*LAMBDA+1*WP_INT}
+Mna3    ib3     ic3     gnd      gnd   CMOSN  W={1.0*WN_INT} L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+Mpb3    c3      ib3     vdd      vdd   CMOSP  W={1.25*WP_INT} L={2*LAMBDA}
++ AS={5*1.25*WP_INT*LAMBDA} PS={10*LAMBDA+2.5*WP_INT} AD={5*1.25*WP_INT*LAMBDA} PD={10*LAMBDA+2.5*WP_INT}
+Mnb3    c3      ib3     gnd      gnd   CMOSN  W={1.25*WN_INT} L={2*LAMBDA}
++ AS={5*1.25*WN_INT*LAMBDA} PS={10*LAMBDA+2.5*WN_INT} AD={5*1.25*WN_INT*LAMBDA} PD={10*LAMBDA+2.5*WN_INT}
+
+* --- Stage 4 ---
+Mpp4    ic4     np4     ic3      vdd   CMOSP  W={1.5*WP_INT} L={2*LAMBDA}
++ AS={2.5*1.5*WP_INT*LAMBDA} PS={5*LAMBDA+1.5*WP_INT} AD={2.5*1.5*WP_INT*LAMBDA} PD={5*LAMBDA+1.5*WP_INT}
+Mnp4    ic3     p4      ic4      gnd   CMOSN  W={1.5*WN_INT} L={2*LAMBDA}
++ AS={2.5*1.5*WN_INT*LAMBDA} PS={5*LAMBDA+1.5*WN_INT} AD={2.5*1.5*WN_INT*LAMBDA} PD={5*LAMBDA+1.5*WN_INT}
+Mpg4    ic4     ng4     vdd      vdd   CMOSP  W={1.0*WP_INT} L={2*LAMBDA}
++ AS={5*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={2.5*WP_INT*LAMBDA} PD={5*LAMBDA+WP_INT}
+Mnk4    ic4     d4      gnd      gnd   CMOSN  W={1.0*WN_INT} L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={2.5*WN_INT*LAMBDA} PD={5*LAMBDA+WN_INT}
+
+* Output Buffer 4
+Mpa4    ib4     ic4     vdd      vdd   CMOSP  W={0.5*WP_INT} L={2*LAMBDA}
++ AS={5*0.5*WP_INT*LAMBDA} PS={10*LAMBDA+1*WP_INT} AD={5*0.5*WP_INT*LAMBDA} PD={10*LAMBDA+1*WP_INT}
+Mna4    ib4     ic4     gnd      gnd   CMOSN  W={1.0*WN_INT} L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+Mpb4    c4      ib4     vdd      vdd   CMOSP  W={1.25*WP_INT} L={2*LAMBDA}
++ AS={5*1.25*WP_INT*LAMBDA} PS={10*LAMBDA+2.5*WP_INT} AD={5*1.25*WP_INT*LAMBDA} PD={10*LAMBDA+2.5*WP_INT}
+Mnb4    c4      ib4     gnd      gnd   CMOSN  W={1.25*WN_INT} L={2*LAMBDA}
++ AS={5*1.25*WN_INT*LAMBDA} PS={10*LAMBDA+2.5*WN_INT} AD={5*1.25*WN_INT*LAMBDA} PD={10*LAMBDA+2.5*WN_INT}
+
+.tran 1p 60n
+
+.control
+  set color2=blue
+  set color3=red
+  run
+
+  * DELAYS (buffered outputs c1..c4) ----------------------------
+  meas tran tr_c1 TRIG v(cin) VAL=0.9 RISE=1 TARG v(c1) VAL=0.9 RISE=1
+  meas tran tr_c2 TRIG v(cin) VAL=0.9 RISE=1 TARG v(c2) VAL=0.9 RISE=1
+  meas tran tr_c3 TRIG v(cin) VAL=0.9 RISE=1 TARG v(c3) VAL=0.9 RISE=1
+  meas tran tr_c4 TRIG v(cin) VAL=0.9 RISE=1 TARG v(c4) VAL=0.9 RISE=1
+
+  meas tran tf_c1 TRIG v(cin) VAL=0.9 FALL=1 TARG v(c1) VAL=0.9 FALL=1
+  meas tran tf_c2 TRIG v(cin) VAL=0.9 FALL=1 TARG v(c2) VAL=0.9 FALL=1
+  meas tran tf_c3 TRIG v(cin) VAL=0.9 FALL=1 TARG v(c3) VAL=0.9 FALL=1
+  meas tran tf_c4 TRIG v(cin) VAL=0.9 FALL=1 TARG v(c4) VAL=0.9 FALL=1
+
+  meas tran tr_ic4 TRIG v(cin) VAL=0.9 RISE=1 TARG v(ic4) VAL=0.9 RISE=1
+  meas tran tf_ic4 TRIG v(cin) VAL=0.9 FALL=1 TARG v(ic4) VAL=0.9 FALL=1
+
+  meas tran tg1_c4 TRIG v(ng1) VAL=0.9 FALL=1 TARG v(c4) VAL=0.9 RISE=2
+  meas tran tk1_c4 TRIG v(d1)  VAL=0.9 RISE=1 TARG v(c4) VAL=0.9 FALL=2
+  meas tran tg4_c4 TRIG v(ng4) VAL=0.9 FALL=1 TARG v(c4) VAL=0.9 RISE=5
+
+  meas tran slew_r_c4 TRIG v(c4) VAL=0.18 RISE=1 TARG v(c4) VAL=1.62 RISE=1
+  meas tran slew_f_c4 TRIG v(c4) VAL=1.62 FALL=1 TARG v(c4) VAL=0.18 FALL=1
+  meas tran avg_i AVG i(VDD1) from=0n to=60n
+
+  let tr1_ps   = tr_c1*1e12
+  let tr2_ps   = tr_c2*1e12
+  let tr3_ps   = tr_c3*1e12
+  let tr4_ps   = tr_c4*1e12
+  let tf1_ps   = tf_c1*1e12
+  let tf2_ps   = tf_c2*1e12
+  let tf3_ps   = tf_c3*1e12
+  let tf4_ps   = tf_c4*1e12
+  let tri4_ps  = tr_ic4*1e12
+  let tfi4_ps  = tf_ic4*1e12
+  let tg1_ps   = tg1_c4*1e12
+  let tk1_ps   = tk1_c4*1e12
+  let tg4_ps   = tg4_c4*1e12
+  let sr_c4_ps = slew_r_c4*1e12
+  let sf_c4_ps = slew_f_c4*1e12
+  let pwr_uw   = -avg_i*1.8*1e6
+
+  echo "================================================================="
+  echo "  4-BIT MANCHESTER CLA (OPTIMISED BUFFERED) : FUNCTIONAL CHECK"
+  echo "================================================================="
+  echo "  slot  Cin  b1 b2 b3 b4   expect C4C3C2C1    "
+  echo "   0    0    P  P  P  P          0000          "
+  echo "   1    1    P  P  P  P          1111          "
+  echo "   2    0    P  P  P  P          0000          "
+  echo "   3    0    G  P  P  P          1111          "
+  echo "   4    1    K  P  P  P          0000          "
+  echo "   5    0    P  G  P  P          1110          "
+  echo "   6    1    P  K  P  P          0001          "
+  echo "   7    0    P  P  G  P          1100          "
+  echo "   8    1    P  P  K  P          0011          "
+  echo "   9    0    P  P  P  G          1000          "
+  echo "  10    1    P  P  P  K          0111          "
+  echo "  11    1    G  K  P  G          1001          "
+  echo "-----------------------------------------------------------------"
+  echo "================================================================="
+  echo "  TIMING (50% to 50%) & SLOPE AT C4 (10% to 90%)"
+  echo "================================================================="
+  echo "  Cin -> C1 rise : $&tr1_ps ps       Cin -> C1 fall : $&tf1_ps ps"
+  echo "  Cin -> C2 rise : $&tr2_ps ps       Cin -> C2 fall : $&tf2_ps ps"
+  echo "  Cin -> C3 rise : $&tr3_ps ps       Cin -> C3 fall : $&tf3_ps ps"
+  echo "  Cin -> C4 rise : $&tr4_ps ps       Cin -> C4 fall : $&tf4_ps ps"
+  echo "  Cin -> ic4 rise: $&tri4_ps ps      Cin -> ic4 fall: $&tfi4_ps ps  (chain only)"
+  echo "-----------------------------------------------------------------"
+  echo "  C4 Rise Slew (10-90%) : $&sr_c4_ps ps"
+  echo "  C4 Fall Slew (10-90%) : $&sf_c4_ps ps"
+  echo "-----------------------------------------------------------------"
+  echo "  G1 (ng1) -> C4 rise, 4-stage path : $&tg1_ps ps"
+  echo "  K1 (d1)  -> C4 fall, 4-stage path : $&tk1_ps ps"
+  echo "  G4 (ng4) -> C4 rise, 1-stage path : $&tg4_ps ps"
+  echo "-----------------------------------------------------------------"
+  echo "  Average power : $&pwr_uw uW"
+  echo "================================================================="
+
+set curplottitle="Manyam-Krithin-2025102109-Q3-cla-carries"
+plot v(cin) v(c1)+2 v(c2)+4 v(c3)+6 v(c4)+8
+
+set curplottitle="Manyam-Krithin-2025102109-Q3-cla-internal-carries"
+plot v(cin) v(ic1)+2 v(ic2)+4 v(ic3)+6 v(ic4)+8
+
+set curplottitle="Manyam-Krithin-2025102109-Q3-cla-propagate"
+plot v(p1) v(p2)+2 v(p3)+4 v(p4)+6
+
+set curplottitle="Manyam-Krithin-2025102109-Q3-cla-generate-bar"
+plot v(ng1) v(ng2)+2 v(ng3)+4 v(ng4)+6
+
+set curplottitle="Manyam-Krithin-2025102109-Q3-cla-delete"
+plot v(d1) v(d2)+2 v(d3)+4 v(d4)+6
+.endc
+.end

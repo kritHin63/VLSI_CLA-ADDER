@@ -1,0 +1,166 @@
+D-FF block (TSPC) - setup / hold characterization
+
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param WN_INT={4*LAMBDA}
+.param WP_INT={8*LAMBDA}
+.global gnd vdd
+
+* ---- test-pattern parameters (control block changes these) ----
+* clock rising 50% points: 5.05n (pre-load), 15.05n (TEST EDGE)
+.param TEDGE=15.05n
+.param VA=0 VB=1.8 T1=11n T2=100n
+
+VDD1 vdd gnd {SUPPLY}
+Vclk clk gnd PULSE(0 {SUPPLY} 5n 100p 100p 4.9n 10n)
+* D: VA -> VB at T1, VB -> VA at T2 (50% points, 100p edges)
+VD   d   gnd PWL(0 {VA} {T1-50p} {VA} {T1+50p} {VB} {T2-50p} {VB} {T2+50p} {VA} 200n {VA})
+Cload q gnd 2f
+
+.ic v(x3)=1.8
+
+*no.   drain   gate    source   body  type  dimensions
+* 1: Input Latch
+Ma1      k       d       vdd      vdd   CMOSP   W={1.5*WP_INT} L={2*LAMBDA}
++ AS={5*1.5*WP_INT*LAMBDA} PS={10*LAMBDA+3*WP_INT} AD={1.5*1.5*WP_INT*LAMBDA} PD={3*LAMBDA+1.5*WP_INT}
+
+Macl     x1      clk     k        vdd   CMOSP   W={1.5*WP_INT} L={2*LAMBDA}
++ AS={1.5*1.5*WP_INT*LAMBDA} PS={3*LAMBDA+1.5*WP_INT} AD={5*1.5*WP_INT*LAMBDA} PD={10*LAMBDA+3*WP_INT}
+
+Ma2      x1      d       gnd      gnd   CMOSN   W={WN_INT}     L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+
+* 2: Dynamic Evaluation
+Mbcl1    x2      clk     vdd      vdd   CMOSP   W={WN_INT}     L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+
+Mb1      x2      x1      i        gnd   CMOSN   W={1.5*WN_INT} L={2*LAMBDA}
++ AS={1.5*1.5*WN_INT*LAMBDA} PS={3*LAMBDA+1.5*WN_INT} AD={5*1.5*WN_INT*LAMBDA} PD={10*LAMBDA+3*WN_INT}
+
+Mbcl2    i       clk     gnd      gnd   CMOSN   W={1.5*WN_INT} L={2*LAMBDA}
++ AS={5*1.5*WN_INT*LAMBDA} PS={10*LAMBDA+3*WN_INT} AD={1.5*1.5*WN_INT*LAMBDA} PD={3*LAMBDA+1.5*WN_INT}
+
+* 3: Output Latch
+Mc1      x3      x2      vdd      vdd   CMOSP   W={1.5*WP_INT} L={2*LAMBDA}
++ AS={5*1.5*WP_INT*LAMBDA} PS={10*LAMBDA+3*WP_INT} AD={5*1.5*WP_INT*LAMBDA} PD={10*LAMBDA+3*WP_INT}
+
+Mcclk    x3      clk     j        gnd   CMOSN   W={2*WN_INT}   L={2*LAMBDA}
++ AS={1.5*2*WN_INT*LAMBDA} PS={3*LAMBDA+2*WN_INT} AD={5*2*WN_INT*LAMBDA} PD={10*LAMBDA+4*WN_INT}
+
+Mc2      j       x2      gnd      gnd   CMOSN   W={2*WN_INT}   L={2*LAMBDA}
++ AS={5*2*WN_INT*LAMBDA} PS={10*LAMBDA+4*WN_INT} AD={1.5*2*WN_INT*LAMBDA} PD={3*LAMBDA+2*WN_INT}
+
+* Output Inverter
+Mpinv    q       x3      vdd      vdd   CMOSP   W={1*WP_INT} L={2*LAMBDA}
++ AS={5*1*WP_INT*LAMBDA} PS={10*LAMBDA+3*WP_INT} AD={5*1*WP_INT*LAMBDA} PD={10*LAMBDA+3*WP_INT}
+
+Mninv    q       x3      gnd      gnd   CMOSN   W={1*WN_INT} L={2*LAMBDA}
++ AS={5*1*WN_INT*LAMBDA} PS={10*LAMBDA+3*WN_INT} AD={5*1*WN_INT*LAMBDA} PD={10*LAMBDA+3*WN_INT}
+
+.options reltol=1e-4
+.tran 10p 30n
+
+.control
+set noaskquit
+shell rm -f dff_sweep.txt
+let tedge = 15.05e-9
+let ostep = 10e-12
+let ofsmax = 1e-9
+let ofsmin = -0.3e-9
+let tsetup = -1
+let thold = -1
+foreach c 0 1 2 3
+  if $c = 0
+    set nm = "SETUP capture-1 (D rises before CLK)"
+    alterparam VA = 0
+    alterparam VB = 1.8
+    let vwant = 1.8
+  end
+  if $c = 1
+    set nm = "SETUP capture-0 (D falls before CLK)"
+    alterparam VA = 1.8
+    alterparam VB = 0
+    let vwant = 0
+  end
+  if $c = 2
+    set nm = "HOLD keep-1 (D falls after CLK)"
+    alterparam VA = 0
+    alterparam VB = 1.8
+    let vwant = 1.8
+  end
+  if $c = 3
+    set nm = "HOLD keep-0 (D rises after CLK)"
+    alterparam VA = 1.8
+    alterparam VB = 0
+    let vwant = 0
+  end
+  echo "=== $nm ===" >> dff_sweep.txt
+  echo "=== $nm ==="
+  let o = ofsmax
+  let nom = 0
+  let lastok = ofsmax
+  let failed = 0
+  while o > ofsmin
+    if $c < 2
+      let t1v = tedge - o
+      alterparam T1 = $&t1v
+      alterparam T2 = 100e-9
+    else
+      alterparam T1 = 11e-9
+      let t2v = tedge + o
+      alterparam T2 = $&t2v
+    end
+    reset
+    run
+    let tqm = -1
+    meas tran tqm WHEN v(q)=0.9 CROSS=LAST FROM=14e-9 TO=24.5e-9
+    meas tran qend FIND v(q) AT=24.4e-9
+    let tcq = tqm - tedge
+    if nom = 0
+      let nom = tcq
+    end
+    let ok = 1
+    if abs(qend - vwant) > 0.2
+      let ok = 0
+    end
+    if tcq < 0
+      let ok = 0
+    end
+    if tcq > 1.1*nom
+      let ok = 0
+    end
+    echo "$&o $&tcq $&qend $&ok" >> dff_sweep.txt
+    if ok = 0
+      let failed = 1
+    end
+    if failed = 0
+      let lastok = o
+    end
+    destroy tran1
+    let o = o - ostep
+  end
+  echo "$nm : nominal tcq = $&nom s, min passing offset = $&lastok s" >> dff_sweep.txt
+  echo "$nm : nominal tcq = $&nom s, min passing offset = $&lastok s"
+  if $c < 2
+    if lastok > tsetup
+      let tsetup = lastok
+    end
+  else
+    if lastok > thold
+      let thold = lastok
+    end
+  end
+end
+let tsu_ps = tsetup*1e12
+let th_ps = thold*1e12
+echo
+echo "*********************************************"
+echo "  SETUP TIME = $&tsu_ps ps"
+echo "  HOLD  TIME = $&th_ps ps"
+echo "*********************************************"
+echo "SETUP TIME = $&tsu_ps ps" >> dff_sweep.txt
+echo "HOLD  TIME = $&th_ps ps" >> dff_sweep.txt
+quit
+.endc
+.end

@@ -1,0 +1,115 @@
+sumin block
+
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param WN_INT={4*LAMBDA}
+.param WP_INT={8*LAMBDA}
+.global gnd vdd
+
+VDD1 vdd gnd {SUPPLY}
+Vcin cin gnd PWL(0 0 5n 0 5.1n {SUPPLY} 10n {SUPPLY} 10.1n 0 20n 0 20.1n {SUPPLY}
++ 25n {SUPPLY} 25.1n 0 30n 0 30.1n {SUPPLY} 35n {SUPPLY} 35.1n 0 40n 0 40.1n {SUPPLY}
++ 45n {SUPPLY} 45.1n 0 50n 0 50.1n {SUPPLY})
+Vp1  p1  gnd PWL(0 {SUPPLY} 15n {SUPPLY} 15.1n 0 25n 0 25.1n {SUPPLY} 55n {SUPPLY} 55.1n 0)
+Vnp1 np1 gnd PWL(0 0 15n 0 15.1n {SUPPLY} 25n {SUPPLY} 25.1n 0 55n 0 55.1n {SUPPLY})
+Cs1 s1 gnd 2f
+
+*use this only for cin to get s1
+
+*c to stay c 
+Mptcin     cbin      gnd     cin      vdd   CMOSP   W={1.0*WP_INT} L={2*LAMBDA}
++ AS={5*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+Mntcin     cbin      vdd     cin      gnd   CMOSN   W={1.0*WN_INT} L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+
+*c to c'
+Mpinvcin    ncin       cin     vdd      vdd   CMOSP   W={1.5*WP_INT} L={2*LAMBDA}
++ AS={5*1.5*WP_INT*LAMBDA} PS={10*LAMBDA+3*WP_INT} AD={5*1.5*WP_INT*LAMBDA} PD={10*LAMBDA+3*WP_INT}
+Mninvcin    ncin       cin     gnd      gnd   CMOSN   W={1.5*WN_INT} L={2*LAMBDA}
++ AS={5*1.5*WN_INT*LAMBDA} PS={10*LAMBDA+3*WN_INT} AD={5*1.5*WN_INT*LAMBDA} PD={10*LAMBDA+3*WN_INT}
+
+*PTL
+Mns1i   p1       cbin     is1      gnd   CMOSN   W={1*WP_INT} L={2*LAMBDA}
++ AS={5*1*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*1*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+Mns1ii  np1      ncin     is1      gnd   CMOSN   W={1*WP_INT} L={2*LAMBDA}
++ AS={5*1*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*1*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+
+Mps1inv s1       is1     vdd      vdd   CMOSP   W={0.5*WP_INT} L={2*LAMBDA}
++ AS={5*0.5*WP_INT*LAMBDA} PS={10*LAMBDA+1*WP_INT} AD={5*0.5*WP_INT*LAMBDA} PD={10*LAMBDA+1*WP_INT}
+Mns1inv s1       is1     gnd      gnd   CMOSN   W={1*WN_INT} L={2*LAMBDA}
++ AS={5*1*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*1*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+
+.tran 1p 60n
+
+.control
+  set color2=blue
+  set color3=red
+  run
+
+  * -----------------------------------------------------------------
+  * TIMELINE OF INPUTS & EXPECTED S1 = P1 XOR Cin:
+  * 0..5ns   : P1=1, Cin=0 -> S1 = 1
+  * 5..10ns  : P1=1, Cin=1 -> S1 = 0  (Cin rises at 5ns   -> S1 falls)
+  * 10..15ns : P1=1, Cin=0 -> S1 = 1  (Cin falls at 10ns  -> S1 rises)
+  * 15..20ns : P1=0, Cin=0 -> S1 = 0  (P1 falls at 15ns   -> S1 falls)
+  * 20..25ns : P1=0, Cin=1 -> S1 = 1  (Cin rises at 20ns  -> S1 rises)
+  * 25..30ns : P1=1, Cin=0 -> S1 = 1  (Both switch at 25ns)
+  * 55..60ns : P1=0, Cin=1 -> S1 = 1  (P1 falls at 55ns   -> S1 rises)
+  * -----------------------------------------------------------------
+
+  * 1. Skew between cbin and ncin (at 5ns rising edge of Cin)
+  meas tran tcbin_r WHEN v(cbin)=0.9 RISE=1
+  meas tran tncin_f WHEN v(ncin)=0.9 FALL=1
+
+  * 2. Cin -> S1 Delays (when P1=1 at 5ns and 10ns, and when P1=0 at 20ns)
+  meas tran td_cin_s1_hl TRIG v(cin) VAL=0.9 RISE=1 TARG v(s1) VAL=0.9 FALL=1
+  meas tran td_cin_s1_lh TRIG v(cin) VAL=0.9 FALL=1 TARG v(s1) VAL=0.9 RISE=1
+  meas tran td_cin_s1_p0 TRIG v(cin) VAL=0.9 RISE=2 TARG v(s1) VAL=0.9 RISE=2
+
+ * 3. P1 -> S1 Delays (at 15ns when Cin=0, and at 55ns when Cin=1)
+  meas tran td_p1_s1_hl  TRIG v(p1)  VAL=0.9 FALL=1 TARG v(s1) VAL=0.9 FALL=2
+  meas tran td_p1_s1_lh  TRIG v(p1)  VAL=0.9 FALL=2 TARG v(s1) VAL=0.9 RISE=5
+  
+  * 4. S1 10%-90% Rise and Fall Slew Times
+  meas tran slew_r_s1 TRIG v(s1) VAL=0.18 RISE=1 TARG v(s1) VAL=1.62 RISE=1
+  meas tran slew_f_s1 TRIG v(s1) VAL=1.62 FALL=1 TARG v(s1) VAL=0.18 FALL=1
+
+  * 5. Average Power
+  meas tran avg_i AVG i(VDD1) from=0n to=60n
+
+  let skew_ps     = (tcbin_r - tncin_f) * 1e12
+  let t_cin_hl_ps = td_cin_s1_hl * 1e12
+  let t_cin_lh_ps = td_cin_s1_lh * 1e12
+  let t_cin_p0_ps = td_cin_s1_p0 * 1e12
+  let t_p1_hl_ps  = td_p1_s1_hl  * 1e12
+  let t_p1_lh_ps  = td_p1_s1_lh  * 1e12
+  let sr_s1_ps    = slew_r_s1    * 1e12
+  let sf_s1_ps    = slew_f_s1    * 1e12
+  let pwr_uw      = -avg_i * 1.8 * 1e6
+
+  echo "================================================================="
+  echo "  SUM BLOCK (S1 = P1 XOR Cin) TIMING, SKEW & POWER SUMMARY"
+  echo "================================================================="
+  echo "  Skew (cbin - ncin)          : $&skew_ps ps"
+  echo "-----------------------------------------------------------------"
+  echo "  Cin -> S1 Fall (P1=1, 5ns)  : $&t_cin_hl_ps ps"
+  echo "  Cin -> S1 Rise (P1=1, 10ns) : $&t_cin_lh_ps ps"
+  echo "  Cin -> S1 Rise (P1=0, 20ns) : $&t_cin_p0_ps ps"
+  echo "-----------------------------------------------------------------"
+  echo "  P1  -> S1 Fall (Cin=0, 15ns): $&t_p1_hl_ps ps"
+  echo "  P1  -> S1 Rise (Cin=1, 55ns): $&t_p1_lh_ps ps"
+  echo "-----------------------------------------------------------------"
+  echo "  S1 Rise Slew (10-90%)       : $&sr_s1_ps ps"
+  echo "  S1 Fall Slew (10-90%)       : $&sf_s1_ps ps"
+  echo "  Average Power               : $&pwr_uw uW"
+  echo "================================================================="
+
+set curplottitle="Manyam-Krithin-2025102109-Q3-sum-s1"
+plot v(cin) v(p1)+2 v(cbin)+4 v(ncin)+6 v(s1)+8
+
+set curplottitle="Manyam-Krithin-2025102109-Q3-sum-s1-skew"
+plot v(cbin) v(ncin) v(s1) xlimit 4.95n 5.35n
+
+.endc
+.end

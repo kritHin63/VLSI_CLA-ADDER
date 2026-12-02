@@ -1,0 +1,141 @@
+PG block (static)
+*also outputs time taken from input to output so i can decide my clock later
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param WN_INT={4*LAMBDA}
+.param WP_INT={8*LAMBDA}
+.global gnd vdd
+
+* P=x(xor)y  , G=xy D=x'.y'
+
+VDD1 vdd gnd {SUPPLY}
+*we take input x3(q') from dff
+
+VXn1 xn1 gnd PULSE(0 {SUPPLY} 2n 100p 100p 4.9n 10n)
+VYn1 yn1 gnd PULSE(0 {SUPPLY} 4n 100p 100p 9.9n 20n)
+Cloadp p1 gnd 4f
+Cloadg ng1 gnd 2f
+
+*no.   drain   gate    source   body  type  dimensions
+*obtaining q and q' at same time
+*-------------------------- signle inverter to get q
+Mpinvx    x1       xn1     vdd      vdd   CMOSP   W={1.5*WP_INT} L={2*LAMBDA}
++ AS={5*1.5*WP_INT*LAMBDA} PS={10*LAMBDA+3*WP_INT} AD={5*1.5*WP_INT*LAMBDA} PD={10*LAMBDA+3*WP_INT}
+Mninvx    x1       xn1     gnd      gnd   CMOSN   W={1.5*WN_INT} L={2*LAMBDA}
++ AS={5*1.5*WN_INT*LAMBDA} PS={10*LAMBDA+3*WN_INT} AD={5*1.5*WN_INT*LAMBDA} PD={10*LAMBDA+3*WN_INT}
+
+Mpinvy    y1       yn1     vdd      vdd   CMOSP   W={1.5*WP_INT} L={2*LAMBDA}
++ AS={5*1.5*WP_INT*LAMBDA} PS={10*LAMBDA+3*WP_INT} AD={5*1.5*WP_INT*LAMBDA} PD={10*LAMBDA+3*WP_INT}
+Mninvy    y1       yn1     gnd      gnd   CMOSN   W={1.5*WN_INT} L={2*LAMBDA}
++ AS={5*1.5*WN_INT*LAMBDA} PS={10*LAMBDA+3*WN_INT} AD={5*1.5*WN_INT*LAMBDA} PD={10*LAMBDA+3*WN_INT}
+
+* always on to  get q'
+Mptgx     nx1      gnd     xn1      vdd   CMOSP   W={1.0*WP_INT} L={2*LAMBDA}
++ AS={5*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+Mntgx     nx1      vdd     xn1      gnd   CMOSN   W={1.0*WN_INT} L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+
+Mptgy     ny1      gnd     yn1      vdd   CMOSP   W={1.0*WP_INT} L={2*LAMBDA}
++ AS={5*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+Mntgy     ny1      vdd     yn1      gnd   CMOSN   W={1.0*WN_INT} L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+
+
+*now i have signals x1,nx1,y1,ny1 to use for ptl 
+*propogate x1 xor y1
+* Internal PTL node ip1 = x1 XNOR y1 -> Inverter outputs full-swing p1
+Mnpro1i   y1       x1      ip1      gnd   CMOSN   W={1*WP_INT} L={2*LAMBDA}
++ AS={5*1*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*1*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+Mnpro1ii  ny1      nx1     ip1      gnd   CMOSN   W={1*WP_INT} L={2*LAMBDA}
++ AS={5*1*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*1*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+
+Mppro1inv p1       ip1     vdd      vdd   CMOSP   W={0.5*WP_INT} L={2*LAMBDA}
++ AS={5*0.5*WP_INT*LAMBDA} PS={10*LAMBDA+1*WP_INT} AD={5*0.5*WP_INT*LAMBDA} PD={10*LAMBDA+1*WP_INT}
+Mnpro1inv p1       ip1     gnd      gnd   CMOSN   W={1*WN_INT} L={2*LAMBDA}
++ AS={5*1*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*1*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+
+* Parallel PTL + Inverter for full-swing np1 
+Mnpb1i    ny1      x1      inp1     gnd   CMOSN   W={1*WP_INT} L={2*LAMBDA}
++ AS={5*1*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*1*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+Mnpb1ii   y1       nx1     inp1     gnd   CMOSN   W={1*WP_INT} L={2*LAMBDA}
++ AS={5*1*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*1*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+
+Mpnp1inv  np1      inp1    vdd      vdd   CMOSP   W={0.5*WP_INT} L={2*LAMBDA}
++ AS={5*0.5*WP_INT*LAMBDA} PS={10*LAMBDA+1*WP_INT} AD={5*0.5*WP_INT*LAMBDA} PD={10*LAMBDA+1*WP_INT}
+Mnnp1inv  np1      inp1    gnd      gnd   CMOSN   W={1*WN_INT} L={2*LAMBDA}
++ AS={5*1*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*1*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+
+
+*generate x1 and y1 as we need only gi' we generate (x.y)' instead 
+
+Mngen1i   x1       y1      ig1      gnd   CMOSN   W={1*WP_INT} L={2*LAMBDA}
++ AS={5*1*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*1*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+Mngen1ii  gnd      ny1     ig1      gnd   CMOSN   W={1*WP_INT} L={2*LAMBDA}
++ AS={5*1*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*1*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+
+Mpgen1inv ng1      ig1     vdd      vdd   CMOSP   W={0.5*WP_INT} L={2*LAMBDA}
++ AS={5*0.5*WP_INT*LAMBDA} PS={10*LAMBDA+1*WP_INT} AD={5*0.5*WP_INT*LAMBDA} PD={10*LAMBDA+1*WP_INT}
+Mngen1inv ng1      ig1     gnd      gnd   CMOSN   W={1*WN_INT} L={2*LAMBDA}
++ AS={5*1*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*1*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+
+
+*delete and kill x1'.y1'
+
+Mndel1i   vdd      y1      id1      gnd   CMOSN   W={1*WP_INT} L={2*LAMBDA}
++ AS={5*1*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*1*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+Mndel1ii  x1       ny1     id1      gnd   CMOSN   W={1*WP_INT} L={2*LAMBDA}
++ AS={5*1*WP_INT*LAMBDA} PS={10*LAMBDA+2*WP_INT} AD={5*1*WP_INT*LAMBDA} PD={10*LAMBDA+2*WP_INT}
+
+Mpdel1inv d1       id1     vdd      vdd   CMOSP   W={0.5*WP_INT} L={2*LAMBDA}
++ AS={5*0.5*WP_INT*LAMBDA} PS={10*LAMBDA+1*WP_INT} AD={5*0.5*WP_INT*LAMBDA} PD={10*LAMBDA+1*WP_INT}
+Mndel1inv d1       id1     gnd      gnd   CMOSN   W={1*WN_INT} L={2*LAMBDA}
++ AS={5*1*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*1*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+
+.tran 1p 25n
+
+.control
+  set color2=blue
+  set color3=red
+  run
+
+  * 1. Propagate (p1 & np1) delays from xn1
+  meas tran tp_lh  TRIG v(xn1) VAL=0.9 RISE=1 TARG v(p1)  VAL=0.9 RISE=1
+  meas tran tnp_hl TRIG v(xn1) VAL=0.9 RISE=1 TARG v(np1) VAL=0.9 FALL=1
+
+  * 2. Generate-bar (ng1) delays from xn1
+  meas tran tng_lh TRIG v(xn1) VAL=0.9 RISE=1 TARG v(ng1) VAL=0.9 RISE=1
+  meas tran tng_hl TRIG v(xn1) VAL=0.9 FALL=2 TARG v(ng1) VAL=0.9 FALL=1
+
+  * 3. Delete/Kill (d1) delays from yn1
+  meas tran td_lh  TRIG v(yn1) VAL=0.9 RISE=1 TARG v(d1)  VAL=0.9 RISE=1
+  meas tran td_hl  TRIG v(yn1) VAL=0.9 FALL=1 TARG v(d1)  VAL=0.9 FALL=2
+
+  * 4. Average Power
+  meas tran avg_i AVG i(VDD1) from=0n to=25n
+
+  let tp_ps  = tp_lh  * 1e12
+  let tnp_ps = tnp_hl * 1e12
+  let tng_r  = tng_lh * 1e12
+  let tng_f  = tng_hl * 1e12
+  let td_r   = td_lh  * 1e12
+  let td_f   = td_hl  * 1e12
+  let pwr_uw = -avg_i * 1.8 * 1e6
+
+  echo "================================================================="
+  echo "  PGD BLOCK TIMING & POWER SUMMARY (Full-Swing p1, np1, ng1, d1)"
+  echo "================================================================="
+  echo "  xn1 -> p1  (Rise) : $&tp_ps ps"
+  echo "  xn1 -> np1 (Fall) : $&tnp_ps ps"
+  echo "  xn1 -> ng1 (Rise) : $&tng_r ps"
+  echo "  xn1 -> ng1 (Fall) : $&tng_f ps"
+  echo "  yn1 -> d1  (Rise) : $&td_r ps"
+  echo "  yn1 -> d1  (Fall) : $&td_f ps"
+  echo "-----------------------------------------------------------------"
+  echo "  Average Power     : $&pwr_uw uW"
+  echo "================================================================="
+  
+set curplottitle="Manyam-Krithin-2025102109-Q3-pgd-outputs"
+plot v(x1) v(y1)+2 v(p1)+4 v(np1)+6 v(ng1)+8 v(d1)+10
+.endc
+.end
