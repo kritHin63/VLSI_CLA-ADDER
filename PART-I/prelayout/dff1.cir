@@ -1,0 +1,75 @@
+D-FF block (TSPC) - Fixed at WN_INT = 0.36um
+
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+
+* Fixed optimal widths (0.36um internal NMOS, 0.72um internal PMOS)
+.param WN_INT={4*LAMBDA}
+.param WP_INT={8*LAMBDA}
+
+.global gnd vdd
+
+VDD1 vdd gnd {SUPPLY}
+VD   d   gnd PULSE(0 {SUPPLY} 2n 100p 100p 9.9n 20n)
+Vclk clk gnd PULSE(0 {SUPPLY} 5n 100p 100p 4.9n 10n)
+Cload q gnd 2f
+
+* Initialize x3 high so Q starts cleanly at 0V
+.ic v(x3)=1.8
+
+*no.   drain   gate    source   body  type  dimensions
+* 1: Input Latch 
+Ma1      k       d       vdd      vdd   CMOSP   W={1.5*WP_INT} L={2*LAMBDA}
++ AS={5*1.5*WP_INT*LAMBDA} PS={10*LAMBDA+3*WP_INT} AD={1.5*1.5*WP_INT*LAMBDA} PD={3*LAMBDA+1.5*WP_INT}
+
+Macl     x1      clk     k        vdd   CMOSP   W={1.5*WP_INT} L={2*LAMBDA}
++ AS={1.5*1.5*WP_INT*LAMBDA} PS={3*LAMBDA+1.5*WP_INT} AD={5*1.5*WP_INT*LAMBDA} PD={10*LAMBDA+3*WP_INT}
+
+Ma2      x1      d       gnd      gnd   CMOSN   W={WN_INT}     L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+
+* 2: Dynamic Evaluation
+Mbcl1    x2      clk     vdd      vdd   CMOSP   W={WN_INT}     L={2*LAMBDA}
++ AS={5*WN_INT*LAMBDA} PS={10*LAMBDA+2*WN_INT} AD={5*WN_INT*LAMBDA} PD={10*LAMBDA+2*WN_INT}
+
+Mb1      x2      x1      i        gnd   CMOSN   W={1.5*WN_INT} L={2*LAMBDA}
++ AS={1.5*1.5*WN_INT*LAMBDA} PS={3*LAMBDA+1.5*WN_INT} AD={5*1.5*WN_INT*LAMBDA} PD={10*LAMBDA+3*WN_INT}
+
+Mbcl2    i       clk     gnd      gnd   CMOSN   W={1.5*WN_INT} L={2*LAMBDA}
++ AS={5*1.5*WN_INT*LAMBDA} PS={10*LAMBDA+3*WN_INT} AD={1.5*1.5*WN_INT*LAMBDA} PD={3*LAMBDA+1.5*WN_INT}
+
+* 3: Output Latch 
+Mc1      x3      x2      vdd      vdd   CMOSP   W={1.5*WP_INT} L={2*LAMBDA}
++ AS={5*1.5*WP_INT*LAMBDA} PS={10*LAMBDA+3*WP_INT} AD={5*1.5*WP_INT*LAMBDA} PD={10*LAMBDA+3*WP_INT}
+
+Mcclk    x3      clk     j        gnd   CMOSN   W={2*WN_INT}   L={2*LAMBDA}
++ AS={1.5*2*WN_INT*LAMBDA} PS={3*LAMBDA+2*WN_INT} AD={5*2*WN_INT*LAMBDA} PD={10*LAMBDA+4*WN_INT}
+
+Mc2      j       x2      gnd      gnd   CMOSN   W={2*WN_INT}   L={2*LAMBDA}
++ AS={5*2*WN_INT*LAMBDA} PS={10*LAMBDA+4*WN_INT} AD={1.5*2*WN_INT*LAMBDA} PD={3*LAMBDA+2*WN_INT}
+
+* Output Inverter
+Mpinv    q       x3      vdd      vdd   CMOSP   W={1*WP_INT} L={2*LAMBDA}
++ AS={5*1*WP_INT*LAMBDA} PS={10*LAMBDA+3*WP_INT} AD={5*1*WP_INT*LAMBDA} PD={10*LAMBDA+3*WP_INT}
+
+Mninv    q       x3      gnd      gnd   CMOSN   W={1*WN_INT} L={2*LAMBDA}
++ AS={5*1*WN_INT*LAMBDA} PS={10*LAMBDA+3*WN_INT} AD={5*1*WN_INT*LAMBDA} PD={10*LAMBDA+3*WN_INT}
+
+.tran 10p 30n
+
+* Delay Measurements for Q (Clock-to-Q)
+.meas tran tcq_lh trig v(clk) val=0.9 rise=1 targ v(q) val=0.9 rise=1
+.meas tran tcq_hl trig v(clk) val=0.9 rise=2 targ v(q) val=0.9 fall=1
+.meas tran tcq_avg param='(tcq_lh + tcq_hl)/2'
+.meas tran avg_current AVG i(VDD1) from=0n to=30n
+.meas tran avg_power param='-avg_current * SUPPLY'
+.meas tran PDP param='avg_power * tcq_avg'
+
+.control
+set color2=blue
+run
+set curplottitle="Manyam-Krithin-2025102109-Q3-dff-functional"
+plot v(d) v(clk)+2 v(q)+4
+.endc
+.end
